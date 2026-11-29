@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import quizStartImage from "@/public/quiz_start.png";
+import quizStartImage from "@/public/intro.webp";
 import ShareButtons from "@/components/ShareButtons";
 import ParticipantCount from "./_components/ParticipantCount";
 
@@ -24,7 +24,7 @@ export default function QuizIntroPage() {
 
         <Image
           src={quizStartImage}
-          alt="축구를 하는 중인 카피바라 일러스트"
+          alt="축구공에 발을 올린 카피바라 캐릭터 일러스트"
           placeholder="blur"
           preload
           sizes="(max-width: 512px) 100vw, 512px"

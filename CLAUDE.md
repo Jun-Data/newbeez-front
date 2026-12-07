@@ -12,7 +12,7 @@
 ## 스택
 
 - **Next.js 16** (App Router) · **React 19** · TypeScript
-- **Tailwind CSS v4** · **Zustand 5** (퀴즈 답 상태 관리)
+- **Tailwind CSS v4** · 퀴즈 상태는 React `useState` (전역 스토어 없음 — Zustand 는 2026-12-07 제거 · [ARCHITECTURE §4.5](docs/ARCHITECTURE.md))
 - 패키지 매니저: **pnpm** (npm/yarn 사용 금지)
 
 ## 명령어

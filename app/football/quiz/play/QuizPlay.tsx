@@ -1,27 +1,32 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState } from "react";
 import { QUESTIONS } from "@/lib/questions";
-import BipolarScale from "./_components/BipolarScale";
+import PoleCards from "./_components/PoleCards";
 import { encodeAnswerCode } from "@/lib/answer-code";
 import { matchTeam } from "@/lib/scoring";
-import { toMatchInput, useQuizStore } from "./_store";
+import type { ScaleId } from "@/lib/scoring";
+import type { ChoiceIndex, LeagueFilter } from "@/lib/types";
+import { toMatchInput } from "./_answers";
 import QuizProgress from "./_components/QuizProgress";
 import CardChoices from "./_components/CardChoices";
+import ScaleButtons from "./_components/ScaleButtons";
 
 export default function QuizPlay() {
-  const index = useQuizStore((s) => s.index);
-  const league = useQuizStore((s) => s.league);
-  const choices = useQuizStore((s) => s.choices);
-  const setLeague = useQuizStore((s) => s.setLeague);
-  const setChoice = useQuizStore((s) => s.setChoice);
-  const goBack = useQuizStore((s) => s.goBack);
-  const goNext = useQuizStore((s) => s.goNext);
-  const reset = useQuizStore((s) => s.reset);
-
-  // 스토어는 컴포넌트 밖 싱글턴이라 화면을 떠나도 값이 남는다.
-  // 나갈 때 비워두면 다음 진입이 항상 Q1 부터다.
-  useEffect(() => reset, [reset]);
+  const [index, setIndex] = useState(0);
+  const [league, setLeague] = useState<LeagueFilter | null>(null);
+  const [choices, setChoices] = useState<Partial<Record<ScaleId, ChoiceIndex>>>(
+    {},
+  );
+  const setChoice = (id: ScaleId, choice: ChoiceIndex) =>
+    setChoices({ ...choices, [id]: choice });
+  const goBack = () => setIndex(Math.max(index - 1, 0));
+  const goNext = () => setIndex(Math.min(index + 1, QUESTIONS.length));
+  const reset = () => {
+    setIndex(0);
+    setLeague(null);
+    setChoices({});
+  };
 
   // ⚠️ 임시 확인용 화면 — S8 에서 결과 페이지로 이동하도록 통째로 교체된다
   if (index >= QUESTIONS.length) {
@@ -84,7 +89,7 @@ export default function QuizPlay() {
   const question = QUESTIONS[index];
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-3 short:py-2">
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-3">
       <QuizProgress index={index} total={QUESTIONS.length} />
       <h1 className="mt-4 text-center text-xl font-bold text-balance whitespace-pre-line">
         {question.prompt}
@@ -99,15 +104,20 @@ export default function QuizPlay() {
           }}
         />
       ) : (
-        <BipolarScale
-          negative={question.negative}
-          positive={question.positive}
-          selected={choices[question.id]}
-          onSelect={(choice) => {
-            setChoice(question.id, choice);
-            goNext();
-          }}
-        />
+        <>
+          <PoleCards
+            questionId={question.id}
+            negative={question.negative}
+            positive={question.positive}
+          />
+          <ScaleButtons
+            selected={choices[question.id]}
+            onSelect={(choice) => {
+              setChoice(question.id, choice);
+              goNext();
+            }}
+          />
+        </>
       )}
       {index > 0 && (
         <button

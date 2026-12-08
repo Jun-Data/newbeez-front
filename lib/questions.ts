@@ -40,12 +40,12 @@ export const QUESTIONS = [
       {
         value: "EPL",
         headline: "대세이자 화제의 중심",
-        detail: "가장 많은 이야깃거리, 예측불가능한 승부",
+        detail: "가장 많은 이야깃거리,\n예측불가능한 승부",
       },
       {
         value: "ETC",
         headline: "전통이자 낭만의 중심",
-        detail: "오랜 세월 지켜 온 자리와 명성",
+        detail: "오랜 세월 지켜 온\n자리와 명성",
       },
       {
         value: "ALL",

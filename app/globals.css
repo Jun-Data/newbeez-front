@@ -11,6 +11,7 @@
   --font-sans:
     var(--font-pretendard), -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: var(--font-ssurround), var(--font-sans);
 }
 
 body {

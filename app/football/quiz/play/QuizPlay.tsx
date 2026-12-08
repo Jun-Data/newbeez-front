@@ -87,38 +87,42 @@ export default function QuizPlay() {
   }
 
   const question = QUESTIONS[index];
+  const [scene, ask] = question.prompt.split("\n");
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-3">
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3">
       <QuizProgress index={index} total={QUESTIONS.length} />
-      <h1 className="mt-4 text-center text-xl font-bold text-balance whitespace-pre-line">
-        {question.prompt}
-      </h1>
-      {question.kind === "league" ? (
-        <CardChoices
-          options={question.options}
-          selected={league}
-          onSelect={(value) => {
-            setLeague(value);
-            goNext();
-          }}
-        />
-      ) : (
-        <>
-          <PoleCards
-            questionId={question.id}
-            negative={question.negative}
-            positive={question.positive}
-          />
-          <ScaleButtons
-            selected={choices[question.id]}
-            onSelect={(choice) => {
-              setChoice(question.id, choice);
+      <div className="mt-5 rounded-[28px] bg-white px-3 pt-4 pb-5 shadow-[0_8px_24px_rgba(44,39,53,0.1)]">
+        <div className="flex h-27 flex-col items-center justify-center gap-1.5 text-center">
+          <p className="text-[18px] font-semibold text-[#6b6575]">{scene}</p>
+          <h1 className="text-3xl font-extrabold text-balance">{ask}</h1>
+        </div>
+        {question.kind === "league" ? (
+          <CardChoices
+            options={question.options}
+            selected={league}
+            onSelect={(value) => {
+              setLeague(value);
               goNext();
             }}
           />
-        </>
-      )}
+        ) : (
+          <>
+            <PoleCards
+              questionId={question.id}
+              negative={question.negative}
+              positive={question.positive}
+            />
+            <ScaleButtons
+              selected={choices[question.id]}
+              onSelect={(choice) => {
+                setChoice(question.id, choice);
+                goNext();
+              }}
+            />
+          </>
+        )}
+      </div>
       {index > 0 && (
         <button
           type="button"

@@ -58,10 +58,10 @@ function PoleCard({
         weight="duotone"
         className={`mx-auto ${side === "left" ? "text-[#2a7de1]" : "text-[#f0a400]"}`}
       />
-      <p className="mt-1.5 text-xl leading-tight font-bold text-[#2c2735]">
+      <p className="mt-1.5 font-display text-[22px] leading-tight font-bold text-[#2c2735]">
         {pole.headline}
       </p>
-      <p className="mt-1 text-[15px] leading-[1.4] text-balance text-[#2c2735]">
+      <p className="mt-1 text-[15px] leading-[1.4] font-semibold text-balance whitespace-pre-line text-[#2c2735]">
         {pole.detail}
       </p>
     </div>
@@ -75,7 +75,7 @@ export default function PoleCards({
 }: PoleCardsProps) {
   const icons = POLE_ICONS[questionId];
   return (
-    <div className="mt-4 flex h-35 gap-2">
+    <div className="mt-4 flex h-36 gap-2">
       <PoleCard pole={negative} icon={icons.negative} side="left" />
       <PoleCard pole={positive} icon={icons.positive} side="right" />
     </div>

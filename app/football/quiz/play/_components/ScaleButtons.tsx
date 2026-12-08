@@ -14,14 +14,18 @@ export default function ScaleButtons({
   onSelect,
 }: ScaleButtonsProps) {
   return (
-    <div className="flex justify-between">
+    <div className="mt-6 flex items-center justify-between">
       {CHOICES.map((choice) => (
         <button
           key={choice}
           type="button"
           onClick={() => onSelect(choice)}
-          className={`size-16 rounded-full border-[1.5px] ${selected === choice ? "border-[#1f55c9] bg-[#1f55c9]" : "border-[#dedce4] bg-white"}`}
-        />
+          className={`flex ${choice === 0 || choice === 3 ? "size-16" : "size-13"} items-center justify-center rounded-full shadow-[0_3px_10px_rgba(44,39,53,0.1)] ${selected === choice ? (choice < 2 ? "border-[3px] border-[#2a7de1] bg-[#e8f1ff]" : "border-[3px] border-[#f0a400] bg-[#fff3d1]") : "border-[1.5px] border-[#dedce4] bg-white"}`}
+        >
+          <span
+            className={`rounded-full ${choice === 0 || choice === 3 ? "size-7" : "size-5"} ${choice < 2 ? "bg-[#2a7de1]" : "bg-[#f0a400]"}`}
+          />
+        </button>
       ))}
     </div>
   );

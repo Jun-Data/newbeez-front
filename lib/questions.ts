@@ -35,7 +35,7 @@ export const QUESTIONS = [
   {
     kind: "league",
     id: "q1",
-    prompt: "반가워요 감독님!\n첫 부임지로 어떤 무대에 마음이 끌리세요?",
+    prompt: "반가워요 감독님! 첫 부임지로\n어떤 무대가 끌리세요?",
     options: [
       {
         value: "EPL",
@@ -62,11 +62,11 @@ export const QUESTIONS = [
     prompt: "취임 후 기자회견,\n기자들에게 밝힐 우리 팀의 축구는?",
     negative: {
       headline: "철벽 수비",
-      detail: "단단하게 지키고 빠른 역습으로 끝낸다",
+      detail: "단단하게 지키고\n빠른 역습으로 끝낸다",
     },
     positive: {
       headline: "화끈한 공격",
-      detail: "공을 쥐고 쉴 새 없이 몰아친다",
+      detail: "공을 쥐고\n쉴 새 없이 몰아친다",
     },
   },
   {
@@ -77,11 +77,11 @@ export const QUESTIONS = [
     prompt: "이적 예산이 생겼어요!\n어떻게 사용할까요?",
     negative: {
       headline: "유망주 3명",
-      detail: "몇 년 뒤 터질 재능에 투자",
+      detail: "몇 년 뒤 터질\n재능에 투자",
     },
     positive: {
       headline: "슈퍼스타 1명",
-      detail: "지금 검증된 실력에 투자",
+      detail: "지금 검증된\n실력에 투자",
     },
   },
   {
@@ -92,11 +92,11 @@ export const QUESTIONS = [
     prompt: "훈련 중,\n팀 에이스에게 내릴 지시는?",
     negative: {
       headline: "팀이 먼저",
-      detail: "누구든 시스템 안에서 움직이도록",
+      detail: "전술을 지키며\n팀으로 움직이도록",
     },
     positive: {
       headline: "너의 무대",
-      detail: "전술은 잊고 마음껏 뛰도록",
+      detail: "전술은 잊고\n마음껏 뛰도록",
     },
   },
   {
@@ -107,11 +107,11 @@ export const QUESTIONS = [
     prompt: "경기 직전 라커룸 연설,\n선수들에게 뭐라고 하시겠어요?",
     negative: {
       headline: "오늘을 즐겨",
-      detail: "결과는 내가 책임진다. 우리 축구를 보여줘",
+      detail: "결과는 내가 책임진다\n우리 축구를 보여줘",
     },
     positive: {
       headline: "무조건 승리",
-      detail: "이기는 축구가 좋은 축구다. 반드시 이겨",
+      detail: "이겨야 좋은 축구다\n반드시 이겨",
     },
   },
 
@@ -123,11 +123,11 @@ export const QUESTIONS = [
     prompt: "우리 팀이 선제골을 넣었어요!\n선수들에게 내릴 지시는?",
     negative: {
       headline: "걸어 잠근다",
-      detail: "실리적으로 역습을 노리며 승리를 굳힌다",
+      detail: "무리하지 않고\n한 골을 지켜낸다",
     },
     positive: {
       headline: "몰아친다",
-      detail: "추가골을 노려 경기를 끝내버린다",
+      detail: "추가골을 노려\n경기를 끝내버린다",
     },
   },
   {
@@ -138,11 +138,11 @@ export const QUESTIONS = [
     prompt: "다음 경기 선발 명단,\n가장 먼저 이름을 적는 선수는?",
     negative: {
       headline: "살림꾼",
-      detail: "조용히 팀을 위해 궂은일을 다하는 선수",
+      detail: "조용히 팀을 위해\n궂은일을 도맡는 선수",
     },
     positive: {
       headline: "해결사",
-      detail: "확실한 한 방으로 경기를 뒤집는 선수",
+      detail: "확실한 한 방으로\n경기를 뒤집는 선수",
     },
   },
   {
@@ -153,11 +153,11 @@ export const QUESTIONS = [
     prompt: "겨울 이적시장,\n에이스를 노리는 천문학적 제안이 왔어요",
     negative: {
       headline: "보낸다",
-      detail: "새 자금으로 팀 전체를 업그레이드",
+      detail: "새 자금으로\n팀 전체를 키운다",
     },
     positive: {
       headline: "지킨다",
-      detail: "돈이 얼마든 에이스는 남아야 한다",
+      detail: "돈이 얼마든\n에이스는 남아야 한다",
     },
   },
   {
@@ -168,11 +168,11 @@ export const QUESTIONS = [
     prompt: "시즌 종료!\n우리 팀의 1년을 담은 1면 헤드라인은?",
     negative: {
       headline: "기적의 동화",
-      detail: "모두의 예상을 뒤엎은 위대한 반란",
+      detail: "모두의 예상을 뒤엎은\n위대한 반란",
     },
     positive: {
       headline: "절대 1강",
-      detail: "상대 팀들을 압도한 리그의 지배자",
+      detail: "상대 팀들을 압도한\n리그의 지배자",
     },
   },
 ] as const satisfies readonly Question[];

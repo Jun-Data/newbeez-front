@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { QUESTIONS } from "@/lib/questions";
 import PoleCards from "./_components/PoleCards";
 import { encodeAnswerCode } from "@/lib/answer-code";
@@ -127,9 +128,10 @@ export default function QuizPlay() {
         <button
           type="button"
           onClick={goBack}
-          className="mt-1 self-start text-sm"
+          className="mt-1 flex h-6 items-center gap-1 self-start rounded-full border-[1.5px] border-[#dedce4] bg-white pr-2.5 pl-2 text-[13px] font-semibold shadow-[0_3px_10px_rgba(44,39,53,0.1)]"
         >
-          ← 이전
+          <ArrowLeftIcon size={13} weight="bold" />
+          이전
         </button>
       )}
     </main>

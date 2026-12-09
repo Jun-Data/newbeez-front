@@ -31,9 +31,9 @@ const LEAGUE_LOOK: Record<
 };
 
 interface CardChoicesProps {
-  readonly options: readonly LeagueOption[];
-  readonly selected: LeagueFilter | null;
-  readonly onSelect: (value: LeagueFilter) => void;
+  options: readonly LeagueOption[];
+  selected: LeagueFilter | null;
+  onSelect: (value: LeagueFilter) => void;
 }
 
 export default function CardChoices({

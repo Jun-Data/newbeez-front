@@ -93,7 +93,7 @@ export default function PoleCards({
 }: PoleCardsProps) {
   const icons = POLE_ICONS[questionId];
   return (
-    <div className="relative mt-10 flex h-31 rounded-[20px] border-[1.5px] border-[#2c2735]/10 bg-linear-[98deg] from-[#e8f1ff] from-50% to-[#fff3d1] to-50% bg-origin-border">
+    <div className="relative mt-10 flex h-31 rounded-[20px] border-[1.5px] border-[#2c2735]/10 bg-linear-[98deg] from-[#e8f1ff] from-50% to-[#fff3d1] to-50% bg-origin-border animate-rise">
       <PoleCard pole={negative} icon={icons.negative} side="left" />
       <PoleCard pole={positive} icon={icons.positive} side="right" />
       <span className="absolute top-12 left-1/2 flex size-6 -translate-1/2 items-center justify-center rounded-full bg-[#2c2735] font-display text-[10px] leading-none font-bold text-white ring-2 ring-white">

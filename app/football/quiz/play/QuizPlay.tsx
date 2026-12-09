@@ -15,6 +15,7 @@ import ScaleButtons from "./_components/ScaleButtons";
 
 export default function QuizPlay() {
   const [index, setIndex] = useState(0);
+  const [locked, setLocked] = useState(false);
   const [league, setLeague] = useState<LeagueFilter | null>(null);
   const [choices, setChoices] = useState<Partial<Record<ScaleId, ChoiceIndex>>>(
     {},
@@ -23,6 +24,13 @@ export default function QuizPlay() {
     setChoices({ ...choices, [id]: choice });
   const goBack = () => setIndex(Math.max(index - 1, 0));
   const goNext = () => setIndex(Math.min(index + 1, QUESTIONS.length));
+  const goNextSoon = () => {
+    setLocked(true);
+    setTimeout(() => {
+      setLocked(false);
+      goNext();
+    }, 200);
+  };
   const reset = () => {
     setIndex(0);
     setLeague(null);
@@ -91,10 +99,18 @@ export default function QuizPlay() {
   const [scene, ask] = question.prompt.split("\n");
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3">
-      <QuizProgress index={index} total={QUESTIONS.length} />
+    <main
+      className={`mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
+    >
+      <QuizProgress
+        done={locked ? index + 1 : index}
+        total={QUESTIONS.length}
+      />
       <div className="mt-5 rounded-[28px] bg-white px-3 pt-4 pb-5 shadow-[0_8px_24px_rgba(44,39,53,0.1)]">
-        <div className="flex h-27 flex-col items-center justify-center gap-1.5 text-center">
+        <div
+          key={question.id}
+          className="flex h-27 flex-col items-center justify-center gap-1.5 text-center animate-rise"
+        >
           <p className="text-[18px] font-semibold text-[#6b6575]">{scene}</p>
           <h1 className="text-3xl font-extrabold text-balance">{ask}</h1>
         </div>
@@ -104,12 +120,13 @@ export default function QuizPlay() {
             selected={league}
             onSelect={(value) => {
               setLeague(value);
-              goNext();
+              goNextSoon();
             }}
           />
         ) : (
           <>
             <PoleCards
+              key={question.id}
               questionId={question.id}
               negative={question.negative}
               positive={question.positive}
@@ -118,7 +135,7 @@ export default function QuizPlay() {
               selected={choices[question.id]}
               onSelect={(choice) => {
                 setChoice(question.id, choice);
-                goNext();
+                goNextSoon();
               }}
             />
           </>

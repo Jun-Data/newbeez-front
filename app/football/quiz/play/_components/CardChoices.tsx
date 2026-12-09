@@ -42,7 +42,7 @@ export default function CardChoices({
   onSelect,
 }: CardChoicesProps) {
   return (
-    <div className="mt-4 grid grid-cols-2 gap-x-2 gap-y-6">
+    <div className="mt-4 grid grid-cols-2 gap-x-2 gap-y-6 animate-rise">
       {options.map((option) => {
         const look = LEAGUE_LOOK[option.value];
         const LeagueIcon = look.icon;
@@ -55,7 +55,7 @@ export default function CardChoices({
               selected === option.value
                 ? look.picked
                 : "border-[1.5px] border-[#dedce4] bg-white"
-            }`}
+            } ${selected === option.value ? "animate-pop [--pop:1.035]" : ""}`}
           >
             <LeagueIcon size={34} weight="duotone" className={look.color} />
             <div>

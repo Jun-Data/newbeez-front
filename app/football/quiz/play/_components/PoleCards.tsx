@@ -20,6 +20,7 @@ import {
 } from "@phosphor-icons/react";
 import type { Pole } from "@/lib/questions";
 import type { ScaleId } from "@/lib/scoring";
+import Emblem from "./Emblem";
 
 // 문항별 양극 아이콘
 const POLE_ICONS: Record<ScaleId, { negative: Icon; positive: Icon }> = {
@@ -32,9 +33,6 @@ const POLE_ICONS: Record<ScaleId, { negative: Icon; positive: Icon }> = {
   q8: { negative: AirplaneTakeoffIcon, positive: AnchorIcon },
   q9: { negative: MagicWandIcon, positive: CrownIcon },
 };
-
-// 앰블럼
-const SHIELD = "M0 5Q0 0 5 0H46Q51 0 51 5V27.5Q51 44.5 25.5 55Q0 44.5 0 27.5Z";
 
 interface PoleCardsProps {
   questionId: ScaleId; // 어느 문항인지 — 아이콘을 고른다
@@ -51,31 +49,15 @@ function PoleCard({
   icon: Icon;
   side: "left" | "right";
 }) {
-  const PoleIcon = icon;
   return (
     <div
       className={`relative flex-1 ${side === "left" ? "pr-4 pl-2" : "pr-2 pl-4"} pt-8.5 text-center`}
     >
-      <svg
-        width={51}
-        height={59}
-        viewBox="0 0 51 59"
-        className="absolute -top-7.5 left-1/2 -translate-x-1/2"
-      >
-        <path
-          d={SHIELD}
-          transform="translate(0 4)"
-          fill={side === "left" ? "#1f5fc4" : "#cf8a00"}
-        />
-        <path d={SHIELD} fill={side === "left" ? "#2a7de1" : "#f0a400"} />
-        <PoleIcon
-          x={9.5}
-          y={8}
-          size={32}
-          weight="duotone"
-          className="text-white"
-        />
-      </svg>
+      <Emblem
+        icon={icon}
+        color={side === "left" ? "#2a7de1" : "#f0a400"}
+        shade={side === "left" ? "#1f5fc4" : "#cf8a00"}
+      />
       <p className="font-display text-[22px] leading-tight font-bold text-[#2c2735]">
         {pole.headline}
       </p>

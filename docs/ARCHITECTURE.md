@@ -76,10 +76,10 @@
 ### 3.1 답코드 규격
 
 ```
-/football/result/man-city#a=032102223
+/football/result/man-city#a=132102223
                             │└──────┘
                             │   └──── Q2~Q9 성향 8자리 (각 0~3)
-                            └──────── Q1 리그 1자리 (0=EPL · 1=ETC · 2=ALL)
+                            └──────── Q1 리그 1자리 (0=ETC · 1=EPL · 2=ALL — Q1 화면의 왼쪽·오른쪽·아래 순서)
 ```
 
 - **9자리** = 리그 1 + 성향 8
@@ -442,7 +442,7 @@ CREATE TABLE participant_logs (
 POST /api/participants
 Content-Type: application/json
 
-{ "categorySlug": "football", "resultSlug": "man-city", "answerCode": "032102223" }
+{ "categorySlug": "football", "resultSlug": "man-city", "answerCode": "132102223" }
 ```
 
 | 칸 | 규칙 | 어기면 |

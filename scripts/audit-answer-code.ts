@@ -12,7 +12,7 @@ import type { MatchInput } from "@/lib/scoring";
 // 이 값과 questions.ts 가 어긋나면 이미 공유된 링크가 다른 결과를
 // 가리키게 된다. 바꾸려면 "옛 링크가 깨진다"를 감수하고 함께 고칠 것.
 // ─────────────────────────────────────────────────────────────
-const EXPECTED_LEAGUES = ["EPL", "ETC", "ALL"] as const;
+const EXPECTED_LEAGUES = ["ETC", "EPL", "ALL"] as const;
 
 const EXPECTED_SCALE_IDS = [
   "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9",

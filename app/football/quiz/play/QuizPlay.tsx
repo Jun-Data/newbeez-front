@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import q1Scene from "@/public/scenes/q1.webp";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { QUESTIONS } from "@/lib/questions";
 import PoleCards from "./_components/PoleCards";
@@ -100,7 +102,7 @@ export default function QuizPlay() {
 
   return (
     <main
-      className={`mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
+      className={`relative isolate mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
     >
       <QuizProgress
         done={locked ? index + 1 : index}
@@ -152,6 +154,15 @@ export default function QuizPlay() {
           <ArrowLeftIcon size={13} weight="bold" />
           이전
         </button>
+      )}
+      {index === 0 && (
+        <Image
+          src={q1Scene}
+          alt=""
+          unoptimized
+          loading="eager"
+          className="pointer-events-none absolute bottom-0 left-0 -z-10 h-auto w-full mask-t-from-75%"
+        />
       )}
     </main>
   );

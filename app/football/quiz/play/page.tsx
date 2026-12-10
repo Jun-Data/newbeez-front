@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import QuizPlay from "./QuizPlay";
 
 export const metadata: Metadata = {
-  title: "해외축구 팀 성향 테스트",
+  title: "해외축구 입문테스트",
   robots: { index: false },
 };
 

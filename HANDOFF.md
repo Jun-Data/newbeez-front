@@ -9,7 +9,7 @@
 > - 작업 규칙(역할·커밋·브랜치) → [CLAUDE.md](CLAUDE.md)
 
 **마지막 업데이트: 2026-12-10** — **진행 화면 카드형 개편 완료**(Q1~Q9 같은 틀 · 좌우 카드 + 원 버튼 · 엠블럼 · 고를 때 효과 · 장면 글 형광펜 — 사양은 ARCHITECTURE §8.1~8.3) → 브랜치 `feat/scale-pill-buttons` **PR 대기**. **다음은 S8(결과 화면).** 장면 그림(배경의 둘째 겹)은 그림이 준비되면 별도 브랜치로 — 없어도 화면은 동작한다
-브랜치 `feat/scale-pill-buttons` = main(`12f5da5`) + 기능 7커밋 + 문서 1커밋. 2026-12-10 에 조각 커밋 36개를 7개로 묶었다 — 옛 36개는 로컬 `backup/scale-pill-buttons` 에만 있고 **병합 뒤 지운다** · 원격 `feat/intro-image` 는 이미 병합된 브랜치(지워도 됨) · 미추적 `.agents/` 는 에이전트 스킬 파일(앱과 무관)
+브랜치 `feat/scale-pill-buttons` = main(`12f5da5`) + 기능 7커밋 + 문서·설정 커밋. `pnpm lint`·`pnpm build` 통과(2026-12-10). 2026-12-10 에 조각 커밋 36개를 7개로 묶었다 — 옛 36개는 로컬 `backup/scale-pill-buttons` 에만 있고 **병합 뒤 지운다** · **2026-12-10 정리**: `.playwright-mcp/` 의 시안·캡처·자동 기록 1,057개(40MB) 삭제 — 실측 스크립트 3개와 그래프 비교안만 남김 · `.agents/` · `reference/` 의 중복 html · 병합된 `feat/intro-image` 브랜치(로컬·원격) 삭제 · ⬜ `.next/`(캐시 1.47GB)는 개발 서버를 끈 뒤 지운다
 **🌐 배포: https://www.newbeez.kr** (Vercel · `main` 푸시 → 자동 배포)
 
 ---
@@ -58,7 +58,7 @@
 
 - ✅ **한 것** — 9문항 공통 틀(흰 카드 · 질문 칸 108 고정) · Q2~Q9 좌우 카드 + 원 버튼 4개 · Q1 도 같은 모습 · 엠블럼(`Emblem.tsx`) · 고를 때 효과(튐 · 0.2초 잠금 · 진행 바의 공과 골대 · 떠오름) · 장면 글 형광펜 · `이전` 알약 · Zustand → `useState` · `short:` 제거
 - ✅ **실측 (2026-12-10)** — 390×664 · 360×660 · 375×548 모두 흰 카드 116~508 · 스크롤 0 · `tsc`·`eslint` 통과 · 감사 2종 통과(왕복 196,608건)
-- ⬜ **PR 까지 남은 것** — `pnpm lint` · `pnpm build`(사용자) → push → PR → 병합 뒤 **폰으로 확인**(`www.newbeez.kr`) → `backup/scale-pill-buttons` 삭제
+- ⬜ **남은 것** — PR 병합 뒤 **폰으로 확인**(`www.newbeez.kr`) → `backup/scale-pill-buttons` 삭제
 - ⬜ **장면 그림 9장** — 배경의 둘째 겹(§8.3). Q2 한 장으로 윗변 이음매부터 시험한다. 그림이 들어가면 좌우 카드 색 · `이전` 알약 가독성을 다시 본다
 - ⚠️ **Q1 선택지 순서 = 답코드 첫 자리**(0=ETC · 1=EPL · 2=ALL · §3.1). 결과 화면(S8)이 나간 뒤에는 못 바꾼다 — 바꾸면 `scripts/audit-answer-code.ts` 의 기대값도 함께
 - ⚠️ **문구·간격·글 크기를 바꾸면 9문항 × 3종 재측정** — 질문은 최대 2줄(3줄이면 질문 칸을 넘친다) · 선택지 설명은 `\n` 으로 2줄
@@ -161,9 +161,10 @@
 
 - ⚠️ **Tailwind 캐시** — 새 폴더/파일을 여러 개 만든 뒤 **새 클래스만 스타일이 안 먹는** 일이 있었다. 의존이 `import` 그래프 밖(파일 감시)이라 놓칠 수 있음. **`rm -rf .next && pnpm dev`**. 서버만 재시작하면 안 고쳐진다
   - 진단 순서: DevTools 로 ① 클래스가 붙었나 → ② Styles 에 그 CSS 규칙이 있나 → ③ 캐시 삭제
+- ⚠️ **`pnpm lint` 는 프로젝트 전체를 본다** — ESLint 는 `.gitignore` 를 읽지 않는다. 폴더를 지정해 돌린 린트(`eslint app lib`)가 통과해도 전체는 실패할 수 있다(2026-12-10 `.playwright-mcp/` 의 스크립트 38개 때문에 실패 → `eslint.config.mjs` 무시 목록에 추가)
 - ⚠️ **Tailwind 오타는 조용히 무시된다** (`border-gray-300s`). 스타일이 안 먹으면 **오타부터** 의심
 - ⚠️ **Tailwind 임의 값 클래스는 띄어쓰기 없이 한 덩어리로** — `bg-[linear-gradient(a_54%,b_54%)]` 에서 쉼표 뒤에 공백을 넣으면 `className` 이 여러 조각으로 쪼개져 **전부 조용히 무시된다**(2026-12-10 형광펜 띠가 안 보였던 원인). 공백이 필요한 자리는 `_`
-- 🔧 **playwright 로 잴 때 애니메이션을 끝내고 잰다** — 브라우저 창이 다른 창에 가려지면 프레임이 1초에 한 번만 나와 `animate-rise` 가 시작도 못 한 채(6px 아래 · 투명) 재진다. 화면 전환 뒤 `await page.waitForTimeout(350)` → `document.getAnimations().forEach((a) => a.finish())`. 앱 문제가 아니다
+- 🔧 **playwright 로 잴 때 애니메이션을 끝내고 잰다** — 브라우저 창이 다른 창에 가려지면 프레임이 1초에 한 번만 나와 `animate-rise` 가 시작도 못 한 채(6px 아래 · 투명) 재진다. 화면 전환 뒤 `await page.waitForTimeout(350)` → `document.getAnimations().forEach((a) => a.finish())`. 앱 문제가 아니다. 다시 쓸 수 있는 실측 스크립트(로컬에만 있다 — git 이 무시하는 폴더): `.playwright-mcp/q1-final-real.run.js`(9문항 흐름 · 3종) · `scene-real.run.js`(질문 칸) · `emblem-snap.run.js`(엠블럼)
 - 🔧 **playwright MCP 로 실측할 것 — 눈으로만 보지 말 것.** `getBoundingClientRect()` 로 간격을, `scrollHeight > innerHeight` 로 넘침을 재고, **라이브 DOM 에 스타일을 주입해 코드 수정 전에 비교**한다
   - 이 방식이 두 번 설계를 바꿨다(옛 세로축 화면): 시안의 "간격 8px" 오독, `justify-center` 가 실기기에서 166px 을 벌리던 문제
   - ⚠️ Next 개발 오버레이(`<nextjs-portal>`)가 클릭을 가로챈다 → `browser_evaluate` 로 `el.click()` 직접 호출

@@ -8,7 +8,7 @@
 > - MVP 이후 기능 → [docs/FUTURE.md](docs/FUTURE.md)
 > - 작업 규칙(역할·커밋·브랜치) → [CLAUDE.md](CLAUDE.md)
 
-**마지막 업데이트: 2026-12-10** — **Q1 장면 그림 한 장이 코드로 들어갔다**(사용자 타이핑 · 6개 화면 실측 통과 · `pnpm lint`·`pnpm build` 통과) **+ 공유 이미지·제목·설명 교체** → **PR #15 병합 · 배포 완료**(2026-12-10 · 배포본 실측: 390×664 · 360×660 · 375×548 에서 Q1 그림 자리가 localhost 와 같고 스크롤 0 · Q2 에는 그림 없음 · `og:title`·`og:description`·`og:image` 1200×630 새 값 · 콘솔 0). ⬜ **카카오 스크랩 캐시를 지워야** 카톡에 새 공유 이미지·제목이 보인다(사용자). **다음은 나머지 장면 그림 8장(Q2~Q9)** — **선택지 사물 없이 그 문항의 상황만 그린다**(2026-12-10 사용자 결정) · 장면안은 아래 "Q2~Q9 장면안"(사물 목록은 확인 전) → 그 뒤 **참여자 수 연동** → **S8(결과 화면)**
+**마지막 업데이트: 2026-12-11** — 🟡 **지금 하는 일: ① 진행 화면 배경을 B 맑은 하늘 `#b3e6ff → #e6f7ff` 로(사용자 결정 · 타이핑 대기 · 브랜치 `feat/quiz-bright-bg`) ② Q1·Q2 그림을 새 프롬프트로 다시 뽑기(하늘 `#dbf3ff` · 사물 색 다양하게 · 선택지 사물 없이 — 프롬프트는 아래 "생성 프롬프트")** → 그림이 오면 얹어 재고 → 문항별 그림 고르기 코드. 그 전까지: **Q1 장면 그림 한 장이 코드로 들어갔다**(사용자 타이핑 · 6개 화면 실측 통과 · `pnpm lint`·`pnpm build` 통과) **+ 공유 이미지·제목·설명 교체** → **PR #15 병합 · 배포 완료**(2026-12-10 · 배포본 실측: 390×664 · 360×660 · 375×548 에서 Q1 그림 자리가 localhost 와 같고 스크롤 0 · Q2 에는 그림 없음 · `og:title`·`og:description`·`og:image` 1200×630 새 값 · 콘솔 0). ⬜ **카카오 스크랩 캐시를 지워야** 카톡에 새 공유 이미지·제목이 보인다(사용자). **다음은 나머지 장면 그림 8장(Q2~Q9)** — **선택지 사물 없이 그 문항의 상황만 그린다**(2026-12-10 사용자 결정) · 장면안은 아래 "Q2~Q9 장면안"(사물 목록은 확인 전) → 그 뒤 **참여자 수 연동** → **S8(결과 화면)**
 `main` = `a38cb91`(PR #15 · Q1 장면 그림 + 공유 미리보기). 작업 브랜치는 없다(이 문서 갱신은 `docs/scene-situation-only` → PR #16) — 병합된 `feat/quiz-scene`(2026-12-10 로컬·원격 삭제) · `feat/scale-pill-buttons` · `docs/handoff-after-pr13` 와 옛 36커밋 백업 `backup/scale-pill-buttons` 는 2026-12-10 삭제(백업의 끝 내용이 `main` 과 같음을 확인한 뒤). 같은 날 정리: `.playwright-mcp/` 시안·캡처 1,057개 삭제(실측 스크립트와 그래프 비교안만 남김) · `.next/` 캐시 삭제(`pnpm dev`·`pnpm build` 가 다시 만든다)
 **🌐 배포: https://www.newbeez.kr** (Vercel · `main` 푸시 → 자동 배포) — Vercel 프로젝트는 **`newbeez-front` 하나**. 같은 레포를 보던 옛 프로젝트 `newbeez`(`newbeez.vercel.app`)는 2026-12-10 삭제 — 그 전까지 push 마다 배포가 두 번 돌았다. 환경 변수(`NEXT_PUBLIC_KAKAO_JS_KEY` · 연동 때 넣을 백엔드 주소)는 `newbeez-front` 에 넣는다
 
@@ -95,29 +95,59 @@
     | Q9 | 시즌 종료 · 신문 1면 | 삼각대 카메라 · 신문 가판대 · 빈 줄 신문 더미 · 마이크 · 바닥의 색종이 |
 
     - **한 장씩** 뽑아 `scene-final.run.js` 로 얹어 잰 뒤 다음 장으로 — 생성기는 폭·높이를 숫자대로 따르지 않는다. **Q2 부터는 `이전` 알약이 카드 왼쪽 아래에 온다** — 왼쪽 사물이 Q1 보다 높아지면 알약에 닿는다(Q1 그림 기준 390×664 에서 알약↔사물 56px)
+    - ✅ **Q2 그림 받음 = `reference/scenes/q2.png`** (2026-12-10 · 1536×1024 · 왼쪽부터 삼각대 카메라 · 파란 배경판 앞 회견 탁자와 마이크 셋 · 접이식 의자 둘 · 조명 스탠드 · 사람·글자·로고 없음 · 선택지 사물 없음 · **코드에는 아직 없다** · 시험용 WebP 는 25.6KB)
+      - **파일** — 사물이 위에서 62.7% 부터(사물 높이 = 폭의 24.9% · Q1 은 21.9%) · 가로 9.0~90.8%(Q1 8.9~90.6%) · 풀 띠 시작 91.2%(Q1 90.7% — 지평선 높이가 같다) · 좌우 끝 5% 는 비어 있다
+      - **얹어 잰 값**(Q2 화면 · localhost · 카드↔사물 · 사물 높이 · 알약↔사물 · 이음매): 390×664 59 · 97 · 44 · 0.9 / 360×660 63 · 89 · 47 · 0.9 / 390×750 145 · 97 · 130 · 0.9 / 430×739 124 · 107 · 111 · 0.9 / 데스크톱 265 · 127 · 256 · 0.9 · 전 화면 스크롤 0 · 콘솔 오류 0. **375×548** 은 아래 40px 만 — 탁자보 아랫단과 의자·삼각대 다리만 보이고 알약 자리의 92.3% 가 사물 위(Q1 과 같은 한계 · 유지하기로 한 것)
+      - **Q1 과 색이 조금 다르다** — 하늘 `#e4effc`(Q1 `#e6f0fd`) · 풀 `#bae860`(Q1 `#c1ef56` · 7~10단계). 하늘은 윗변을 흐려서 드러나지 않는다. 풀색은 문항이 넘어갈 때 달라 보일 수 있다 — 두 장이 코드에 들어간 뒤 전환을 보고, 거슬리면 변환할 때 맞춘다
+      - **소품이 거의 다 파랑이다**(탁자보 · 배경판 테 · 마이크 둘 · 의자 — 왼쪽 카드와 같은 계열). Q3 부터 프롬프트에 "파랑·주황이 주색이 되지 않게"를 넣는다(Claude 제안)
+    - **사물 색은 다양하게 (2026-12-10 사용자 결정)** — 파랑·주황(카드 색)이 주색이 되지 않게 한다. **Q2 는 색만 바꿔 다시 뽑는다**(`q2.png` 를 첨부하고 구도·사물은 그대로 · 탁자보 보라 · 배경판 테 회색 · 마이크 빨강·노랑·초록 · 의자 다홍 — Claude 제안 프롬프트를 채팅으로 줌). Q2 그림은 다시 뽑은 뒤 코드에 넣는다
+    - 🟡 **진행 화면 배경을 더 밝은 톤으로 — B 맑은 하늘 `#b3e6ff → #e6f7ff` 로 결정 (2026-12-11 사용자 · 요청 이유: "지금은 칙칙하고 진지하다") · 코드 반영 전(사용자 타이핑 — `QuizPlay.tsx` 의 `main` 에서 `from-[#cfe6ff] to-[#eef6ff]` 두 값)** — 비교판 **`.playwright-mcp/bg-options.png`**(390×664 · 윗줄 Q1 · 아랫줄 Q2 · 스크립트 `bg-options.run.js` · 앱 코드 변경 없음): A 지금 `#cfe6ff → #eef6ff` · B 맑은 하늘 `#b3e6ff → #e6f7ff` · C 환한 하늘 `#dbf0ff → #f5fbff` · D 햇살 노랑 `#ffeeb3 → #fff9e6` · E 민트 `#c9f3e6 → #effcf7` · F 살구 `#ffdfd1 → #fff5ef`. **사용자 선택 = B**(Claude 추천 · 하늘+잔디 장면과 맞는다)
+      - **그림의 하늘색은 그림 파일에 박혀 있다**(Q1 `#e6f0fd`) — 카드 아래는 페이지 배경이 아니라 그림의 하늘이 보인다. 지금 Q1 그림을 B 위에 놓고 재면 윗변 이음매가 1.0~1.5 → **2.2~3.3**(390×664 2.7 · 360×660 2.6 · SE 3.3 · 390×750 2.5 · 430×739 2.4 · 데스크톱 2.2)이고, 카드 아래가 페이지(청록 쪽)와 달리 보랏빛이 돈다. 앞서 "B 는 지금 그림 그대로도 된다"고 한 것은 맨 아래 색만 비교한 것이라 틀렸다
+      - **새 그림은 하늘색을 B 에 맞춰 뽑는다 = `#dbf3ff`** — 그림의 하늘이 보이는 높이에서 페이지 색이 R 214~224 · G 242~245 · B 255(6개 화면 계산값)이고 그 가운데다. 생성기가 색을 그대로 내지는 않으니 받을 때마다 잰다
+      - **하늘 투명 처리는 지금 쓰지 않는다**(더 단순한 쪽 먼저) — 뽑은 그림의 하늘색이 많이 어긋나면 그때 쓴다. C·D·E·F 로 갔다면 필요했다
+      - **하늘 투명 처리는 시험해 봤고 된다** — 맨 윗줄에서 번져 가며 하늘색과 가까운 픽셀(차 < 16)을 투명하게 + 사물에 갇힌 조각(삼각대·의자 다리 사이 · 차 ≤ 13) + 경계 2px 은 가장 진한 이웃 색으로 바꾸고 알파를 색 차 비율로. 결과 1080×720 WebP: Q1 36.5KB · Q2 43.8KB(지금 20.0 · 25.6KB). 흰 배경판·흰 탁자보(하늘과 17~18단계 차)는 남는다. 진한 배경에 올리면 흰 면 가장자리에 점이 몇 개 보인다 — 실제 변환 스크립트에서는 작은 조각을 걸러야 한다. 투명하게 빼면 그림마다 하늘색이 다른 문제와 윗변 이음매가 함께 없어진다(`mask-t-from-75%` 는 남겨도 해가 없다). 시험 스크립트(`key.cjs`)는 세션 임시 폴더라 남지 않는다 — 채택하면 `scripts/` 의 변환 스크립트에 넣는다
+      - ⚠️ playwright 로 얹을 때 **React 가 그린 노드를 지우면 안 된다** — Q1 의 `<img>` 나 `nextjs-portal` 을 `remove()` 하면 문항을 넘길 때 React 가 깨져 `main` 이 사라진다. `display:none` 으로 숨긴다
+    - 실측 스크립트 `scene-final.run.js` 를 지금 구현과 같은 배치로 고쳤다(카드 뒤 · 윗변 흐리게 · 이음매 6줄 평균 · 맨 위 `FILE` · `QN` 만 바꿔 돌린다 · 시험용 WebP 는 세션 임시 폴더에 둔다)
     - 9장이 되면 코드는 `index === 0` 조건 대신 문항별 그림 고르기로 바뀐다(가장 단순한 안 = 그림 9개를 배열에 순서대로 적고 `index` 로 꺼내기). 변환 스크립트와 다음 문항 그림 미리 받기도 그때
   - ✅ **공유 미리보기 이미지를 인트로 그림에 맞춰 바꿨다 — 그림 · 제목 · 설명 (PR #15 에 함께)**(2026-12-10 사용자 · 인트로 그림 `public/intro.webp` 는 좋다 — 그대로 둔다). 지금 것은 `app/football/quiz/opengraph-image.jpg`(1200×634 · 옅은 수채화풍 사람 감독 · "해외축구 팀 성향 테스트 / 감독이 되어 찾는, 나와 닮은 팀")로, 인트로(곰 캐릭터 · 파란 경기장 · "해외축구 입문테스트 / 내 운명의 팀은 어디일까?")와 화풍도 글도 다르다
     - **새 그림을 받았다 = `reference/shareimg.png`**(1536×1024 · 3:2 · 왼쪽에 "해외축구" 알약 + "입문테스트" + "내 운명의 팀은 어디일까?" 띠, 오른쪽에 곰 캐릭터 · 글자 세 줄 모두 정확). 위에서 139px 부터 806px 을 잘라 1200×630 으로 줄이면 글·캐릭터가 다 들어가고, 가로 300px 로 줄여도 세 줄이 읽힌다(미리보기 `.playwright-mcp/share-preview-1200x630.png`). 인트로와 다른 점: 곰이 옆을 보고 입을 다물었고 몸 색이 더 갈색이다 · 외곽선이 굵은 진갈색(장면 그림 쪽 화풍). ✅ **교체했다(2026-12-10 사용자 요청 · 커밋 전)** — `app/football/quiz/opengraph-image.jpg` 를 1200×630 JPG(q86 · 106KB)로 덮어썼다(코드 변경 없음 · localhost 가 `og:image:width` 1200 · `height` 630 으로 내보냄 확인). 배포 뒤 카카오 스크랩 캐시를 지워야 카톡에 새 그림이 보인다(§8)
     - **다른 서비스 실측(2026-12-10 · 푸망 3개 · 방구석연구소 2개 · 16Personalities · 비교판 `.playwright-mcp/ref-share-cards.png`)** — ① 다섯 개 모두 **공유 이미지 = 인트로와 같은 디자인을 가로로 다시 짠 것**(같은 제목 글씨 · 같은 배경 · 같은 그림) — 인트로와 닮은 것이 표준이다 ② 이미지 속 글은 **제목(크게) + 한 줄 질문**뿐 — 로고·문항 수·버튼 그림 없음 ③ **이미지 속 제목 = `og:title`, 이미지 속 한 줄 = `og:description`** 으로 글이 같다(예: "나를 닮은 하늘 테스트" / "나를 닮은 하늘 색깔은?") ④ 설명은 20자 안쪽의 질문형 ⑤ 크기는 2:1(600×300 · 1200×600) 또는 1.9:1(1200×630 · 1000×526), 하나는 1:1 ⑥ 카카오 공유: 푸망 = `sendDefault` 피드(제목 · 설명 · 공유 이미지 · 버튼 "나도 해보기") · 방구석연구소 = `sendCustom`(자체 템플릿) — 우리 `sendScrap` 은 버튼 글을 못 정한다(S9 에서 다시 볼 것) ⑦ 16Personalities 는 유형 페이지마다 공유 이미지가 따로 있다(결과 공유 = 결과별 이미지 · 우리 S9·S10 계획과 같다)
     - ✅ **카드 제목·설명을 이미지 글에 맞췄다(2026-12-10 · 커밋 전)** — 사용자가 "기계적인 텍스트 교체"라며 Claude 에게 맡겼다. 옛 글 "해외축구 팀 성향 테스트 / 감독이 되어 찾는 나와 닮은 팀. 9문항 · 약 1분" → **제목 "해외축구 입문테스트" · 설명 "내 운명의 팀은 어디일까? 9문항 · 약 1분"**. 바꾼 곳 8군데: `app/football/quiz/page.tsx`(`title` · `description` · `openGraph` 둘 · 숨은 `h1`) · `opengraph-image.alt.txt` · `play/page.tsx`(`title`) · `components/ShareButtons.tsx`(X 공유 글 "해외축구 입문테스트 - 내 운명의 팀은 어디일까?"). localhost 가 내보내는 `title` · `og:title` · `og:description` · `og:image:alt` · `twitter:*` 확인
-  - **생성 프롬프트**(60% 크기 · 중간 폭 구도 · 2번부터는 `[SCENE]` 만 바꾸고 확정된 Q1 그림을 첨부해 "같은 화풍으로"). 폭을 숫자로 적어도 생성기는 정확히 따르지 않는다 — "가운데로 모아"는 19~81%, "8~92%"는 2.6~97.4% 로 나왔다. 받을 때마다 잰다
+  - **생성 프롬프트 (2026-12-11 판 — 배경 B · 사물 색 다양하게 · 상황 사물만)**. 60% 크기 · 중간 폭 구도. 폭을 숫자로 적어도 생성기는 정확히 따르지 않는다 — "가운데로 모아"는 19~81%, "8~92%"는 2.6~97.4% 로 나왔다. 하늘색도 그대로 안 나온다(`#eaf3ff` 를 달라고 해서 R 224~230.5 가 나왔다). 받을 때마다 잰다. **Q1·Q2 는 다시 뽑는다**(사용자 2026-12-11: "Q1이나 Q2도 다시 뽑아도 돼") — 받은 그림을 첨부해 고치는 문장으로. Q3 부터는 `[STYLE]`·`[LAYOUT]`·`[DO NOT INCLUDE]` 에 `[SCENE]` 만 바꿔 넣고, 확정된 그림 한 장을 첨부해 "같은 화풍으로"
 
     ```
     [STYLE — same for all 9 images]
-    Cute flat cartoon illustration in a kawaii sticker style. Thick, rounded dark-brown outlines, bright saturated flat colors, very simple soft shading, rounded chunky shapes. Only a few simple objects with little fine detail, so it still reads clearly when shown small on a phone.
+    Cute flat cartoon illustration in a kawaii sticker style. Thick, rounded dark-brown outlines, bright saturated flat colors, very simple soft shading, rounded chunky shapes. Only a few simple objects with little fine detail, so it still reads clearly when shown small on a phone. Give the objects varied, cheerful colors (red, yellow, green, purple, pink, brown, white, gray). Blue and orange may appear only as small accents, never as the main color.
 
     [LAYOUT — same for all 9 images]
-    Wide landscape image, 3:2 aspect ratio. The background is one flat, very light sky blue (#eaf3ff) with no gradient, no clouds, no sun and no texture. The top 60% of the image is completely empty — only that flat background color. All objects are small and stand low on a strip of bright green grass that runs along the whole bottom edge. Together the objects form one loose group that is centered and about three quarters of the image width (from about 11% to 89%) — neither bunched tightly in the middle nor stretched out to the edges. The outer eighth of the image on the far left and on the far right shows only the plain sky and the flat grass strip. The tallest object is no taller than one third of the image height.
-
-    [SCENE — Q1: choosing your first club]  (q1v2.png 를 첨부하고 고칠 때의 문장)
-    Use the attached image as the base: keep its art style, the signpost, the suitcase, the football and the grass exactly as they are. Change only the two stadiums:
-    1. Position — move each stadium hill inward, toward the center, by about one third of a hill's width, so that the inner foot of each hill almost touches the suitcase or the football, and a clear empty margin is left at both edges of the image.
-    2. Left stadium — a classic, old-fashioned ground in blue: a low round open bowl with a row of small arched openings along its wall, a white rim, and two old-style floodlight towers.
-    3. Right stadium — a modern arena in orange: a smooth, rounded dome-like roof with no floodlight towers, and one wide dark glass band across the front.
-    The two stadiums must look clearly different from each other in both color and shape, but stay the same small size as now, each on a low green hill with a short winding path.
+    Wide landscape image, 3:2 aspect ratio. The background is one flat light sky blue (#dbf3ff) with no gradient, no clouds, no sun and no texture. The top 60% of the image is completely empty — only that flat background color. All objects are small and stand low on a strip of bright lime-green grass (#c1ef56) that runs along the whole bottom edge. Together the objects form one loose group that is centered and about three quarters of the image width (from about 11% to 89%) — neither bunched tightly in the middle nor stretched out to the edges. The outer eighth of the image on the far left and on the far right shows only the plain sky and the flat grass strip. The tallest object is no taller than one third of the image height.
 
     [DO NOT INCLUDE]
-    No people, no characters, no animals. No text, letters, numbers or symbols anywhere — the signboards are blank. No logos, crests, flags or badges. Nothing that resembles a real club or a real stadium.
+    No people, no characters, no animals. No text, letters, numbers or symbols anywhere — any boards, signs or papers are blank. No logos, crests, flags or badges. Nothing that resembles a real club or a real stadium.
+    ```
+
+    ```
+    [Q1 다시 뽑기 — reference/scenes/q1v3.png 첨부 · 두 경기장(선택지 색)을 빼고 "부임지로 가는 길"로]
+    Use the attached image as the base. Keep its art style, outline thickness, the signpost, the suitcase, the football and the grass strip exactly as they are. Make these changes:
+    1. Sky — change the background to one flat light sky blue (#dbf3ff). No gradient, no clouds, no texture.
+    2. Remove both stadiums together with their hills and paths.
+    3. Left side, where the left stadium was — a small, chunky team bus in red with a white stripe, standing on the grass and facing right.
+    4. Right side, where the right stadium was — one small, simple stadium on a low green hill with a short winding path: white walls, a purple roof rim and two small floodlight towers. Generic, not resembling any real stadium.
+    Keep the whole group as wide as it is now (from about 9% to 91% of the image width) with empty margins at both edges, and keep everything low: nothing is taller than the signpost. No blue or orange as a main color.
+    No people, no characters, no animals. No text, letters, numbers or symbols — the signboards are blank. No logos, crests, flags or badges.
+    ```
+
+    ```
+    [Q2 다시 뽑기 — reference/scenes/q2.png 첨부 · 구도는 그대로, 하늘색과 사물 색만]
+    Use the attached image as the base. Keep the composition, every object, their sizes and positions, the outline style and the grass strip exactly as they are. Make these changes:
+    1. Sky — change the background to one flat light sky blue (#dbf3ff). No gradient, no clouds, no texture.
+    2. Colors — give the objects varied colors instead of mostly blue:
+       - tablecloth: soft purple, with the white runner kept white;
+       - backdrop board: keep the white panel, change its frame to medium gray;
+       - the three microphone heads: one red, one yellow, one green;
+       - the two folding chairs: coral-red seats and backs, with the gray frames kept;
+       - camera, tripods and studio light: keep as they are.
+    No blue or orange as a main color. No people, no text, letters, numbers, symbols or logos.
     ```
 
   - 화풍 기준은 인트로 그림(굵은 진갈색 외곽선 · 납작한 밝은 색 · 둥근 스티커풍). 인트로의 곰 캐릭터는 넣지 않는다(§8.3 조건 — 사물만)

@@ -102,7 +102,7 @@ export default function QuizPlay() {
 
   return (
     <main
-      className={`relative isolate mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
+      className={`relative isolate mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#b3e6ff] to-[#e6f7ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
     >
       <QuizProgress
         done={locked ? index + 1 : index}

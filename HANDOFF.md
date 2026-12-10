@@ -8,8 +8,8 @@
 > - MVP 이후 기능 → [docs/FUTURE.md](docs/FUTURE.md)
 > - 작업 규칙(역할·커밋·브랜치) → [CLAUDE.md](CLAUDE.md)
 
-**마지막 업데이트: 2026-12-10** — **진행 화면 카드형 개편 완료 · 배포**(PR #13 · 사양은 ARCHITECTURE §8.1~8.3) · 배포본 9문항 흐름·콘솔 오류 0(playwright) · ✅ 폰 확인(사용자). **다음은 장면 그림 9장**(S7.6 · 배경의 둘째 겹 — 2026-12-10 사용자 결정: 9장으로 간다) → 그 뒤 **참여자 수 연동** → **S8(결과 화면)**
-`main` = `b4df982`(PR #14 · 문서). 작업 브랜치 **`feat/quiz-scene`**(장면 그림 · 2026-12-10 생성 · 아직 문서 커밋뿐). 다른 브랜치는 없다 — 병합된 `feat/scale-pill-buttons` · `docs/handoff-after-pr13` 와 옛 36커밋 백업 `backup/scale-pill-buttons` 는 2026-12-10 삭제(백업의 끝 내용이 `main` 과 같음을 확인한 뒤). 같은 날 정리: `.playwright-mcp/` 시안·캡처 1,057개 삭제(실측 스크립트와 그래프 비교안만 남김) · `.next/` 캐시 삭제(`pnpm dev`·`pnpm build` 가 다시 만든다)
+**마지막 업데이트: 2026-12-10** — **Q1 장면 그림 한 장이 코드로 들어갔다**(사용자 타이핑 · 6개 화면 실측 통과 · `pnpm lint`·`pnpm build` 통과) **+ 공유 이미지·제목·설명 교체** → **PR #15 (`feat/quiz-scene` → `main`) · 사용자 병합 대기**. 병합하면 배포된다 — **배포 뒤 카카오 스크랩 캐시를 지워야** 카톡에 새 공유 이미지가 보인다. **다음은 나머지 장면 그림 8장(Q2~Q9)** — 장면안은 아래 "Q2~Q9 장면안"(사용자 확인 전) → 그 뒤 **참여자 수 연동** → **S8(결과 화면)**
+`main` = `b4df982`(PR #14 · 문서). 작업 브랜치 **`feat/quiz-scene`**(장면 그림 · 2026-12-10 생성 · PR #15). 다른 브랜치는 없다 — 병합된 `feat/scale-pill-buttons` · `docs/handoff-after-pr13` 와 옛 36커밋 백업 `backup/scale-pill-buttons` 는 2026-12-10 삭제(백업의 끝 내용이 `main` 과 같음을 확인한 뒤). 같은 날 정리: `.playwright-mcp/` 시안·캡처 1,057개 삭제(실측 스크립트와 그래프 비교안만 남김) · `.next/` 캐시 삭제(`pnpm dev`·`pnpm build` 가 다시 만든다)
 **🌐 배포: https://www.newbeez.kr** (Vercel · `main` 푸시 → 자동 배포) — Vercel 프로젝트는 **`newbeez-front` 하나**. 같은 레포를 보던 옛 프로젝트 `newbeez`(`newbeez.vercel.app`)는 2026-12-10 삭제 — 그 전까지 push 마다 배포가 두 번 돌았다. 환경 변수(`NEXT_PUBLIC_KAKAO_JS_KEY` · 연동 때 넣을 백엔드 주소)는 `newbeez-front` 에 넣는다
 
 ---
@@ -32,7 +32,7 @@
 | **S6** | quiz-scale — 퀴즈 화면 디자인 (세로축) | ✅ a·b — 화면은 2026-12 카드형 개편으로 대체 |
 | **S7** | quiz-flow — 화면 정리 + 문항 문구 | ✅ PR #9 · #11 (2026-11-22) |
 | **S7.5** | quiz-cards — **진행 화면 카드형 개편** (`feat/scale-pill-buttons`) | ✅ PR #13 (2026-12-10) |
-| **S7.6** | quiz-scene — 장면 그림 9장 (배경의 둘째 겹 · `feat/quiz-scene`) | 🟡 **다음** — Q1 그림 1장 생성됨 · 넣어서 재는 것부터 |
+| **S7.6** | quiz-scene — 장면 그림 9장 (배경의 둘째 겹 · `feat/quiz-scene`) | 🟡 **Q1 한 장 ✅ PR #15 (2026-12-10 · 병합 대기)** — 배치(`main` 바닥 · 카드 뒤 · 장면 60% · 윗변 흐리게)는 §8.3 · **다음 = Q2~Q9 그림 8장** |
 | S8 | result — 결과 화면 + 4축 다이아몬드 | ⬜ 장면 그림 · 참여자 수 연동 다음 |
 | S9·S10 | share — 카카오 SDK · 동적 OG 이미지 | ⬜ |
 | F6 | 백엔드 — 참여 기록·참여자 수 API ✅ · **D1 첫 배포 진행 중** · F7(`team_results`) ⬜ | 🟡 상세는 백엔드 `HANDOFF.md` |
@@ -63,30 +63,65 @@
   - **키보드** — 원 버튼에 포커스를 둔 채 Enter 를 누르고 있으면 같은 자리 답으로 끝까지 넘어간다(0.2초 잠금은 `pointer-events` 라 키보드를 못 막고, `ScaleButtons` 가 문항이 바뀌어도 그대로라 포커스가 남는다). 터치는 해당 없다. `<ScaleButtons key={question.id} …>` 한 줄이면 문항마다 새로 만들어져 포커스가 풀린다 — **S8 첫 조각에서 `QuizPlay` 를 고칠 때 함께**
   - **360 미만 폭** — 344: 5문항에서 선택지 설명이 3줄(셋째 줄이 카드 아랫변에 닿음) · 320: Q8 질문이 3줄이라 질문 칸을 16.5px 넘쳐 엠블럼에 닿는다. 360 이상은 9문항 모두 정상. 기준 3종 밖이라 급하지 않다 — 고친다면 **문구 줄이기부터**(ARCHITECTURE §8.2)
   - **임시 완료 화면** — 주소 표기가 `?a=` 다(규격은 `#a=` · §3.1). 같은 조건의 죽은 코드도 남아 있다. 둘 다 S8 에서 화면째 지운다
-- 🟡 **장면 그림 9장 — 다음 작업** (배경의 둘째 겹 · §8.3 · 2026-12-10 사용자 결정: 9장)
-  - **Q1 그림이 나왔다**(1536×1024 · 갈림길 표지판 + 여행 가방 + 공 + 멀리 경기장 둘 · 조건 통과: 3:2 · 위 1/3 비어 있음 · 사람·글자·로고 없음). 원본은 **`reference/scenes/q1.png`** 에 둔다(git 무시 폴더 — 사용자가 저장). Claude 가 1080×720 WebP 로 줄인다(`node_modules/.pnpm/sharp@0.34.5`)
-  - **첫 단계 = Q1 한 장만 넣어서 잰다. 그 결과가 나오기 전에는 나머지 8장을 만들지 않는다** — 배치 조건이 바뀔 수 있다
-    - ① **윗변 이음매** — 그림 바탕색이 페이지 색보다 조금 짙어 보인다(눈대중 · 파일로 재야 한다). 페이지 색은 세로 그라데이션이라 그림 윗변이 놓이는 높이마다 다르다 → 색을 맞추는 안과 윗변을 서서히 투명하게 하는 안을 실측으로 비교
-    - ② **폰마다 보이는 높이** — 계산(실측 전): `이전` 아래 빈 자리가 390×664 에서 128px 인데 가로를 꽉 채운 3:2 그림은 260px → 아래 절반쯤만 보인다. 375×548 에서는 12px. 이 그림은 사물이 위에서 40% 지점부터 시작해 **표지판 맨 위 판이 잘릴 수 있다** → 잘리면 2번부터 프롬프트의 "lower half" 를 더 아래로 고친다
-    - ③ `이전` 알약과 겹치는지 · 좌우 카드 색(왼쪽 연파랑이 묻히는지)
-  - **생성 프롬프트**(Q1 에 쓴 것 · 2번부터는 `[SCENE]` 만 바꾸고 Q1 그림을 첨부해 "같은 화풍으로")
+- 🟡 **장면 그림 9장 — Q1 한 장 완료(PR #15) · 다음은 Q2~Q9 8장** (배경의 둘째 겹 · 구현 사양은 §8.3 · 2026-12-10 사용자 결정: 9장)
+  - ✅ **Q1 그림 확정 = `reference/scenes/q1v3.png`** (2026-12-10 사용자 확정 · 네 번째로 뽑은 판 · 1536×1024 · 3:2 · 가운데에 갈림길 표지판 + 여행 가방 + 공 · 왼쪽 언덕에 파란 옛 구장(아치 창 · 조명탑 둘) · 오른쪽 언덕에 주황 돔 구장 · 사람·글자·로고 없음 · git 무시 폴더). **나머지 8장의 화풍·구도 기준은 이 파일이다.** 앞 판들은 지웠다(사물이 가로 19~81% 에 모인 판은 양옆이 비어 보였고, 2.6~97.4% 로 펼친 판은 너무 벌어졌다). Claude 가 1080×720 WebP 로 줄인다(`node_modules/.pnpm/sharp@0.34.5` · q80 으로 20.0KB)
+    - **파일 실측** — 사물이 위에서 67.1% 부터 시작 → 사물 높이 = 폭의 21.9%(목표 24%) · 사물의 가로 범위 8.9~90.6%(목표 11~89%) · 좌우 끝 5% 는 하늘과 풀뿐 · 하늘은 단색 `#e6f0fd`(230.1 · 240.2 · 253.0) · 맨 아랫줄 `#c1ef56`. 변환할 때 줄여 맞출 필요 없다
+    - ⚠️ 사용자가 새 그림을 `public/scenes/` 에 저장하곤 한다 — 원본 PNG(1.1MB)는 `reference/scenes/` 로 옮기고 `public/scenes/` 에는 WebP 만 둔다
+    - **구도를 넓힌 이유** — 가운데로 모은 것은 프롬프트 탓이었다(줄여 맞출 여지 · `이전` 알약 밑 비우기 · 조용한 장면). 60% 크기에서는 셋 다 필요가 약해졌다 — 사물 높이만 지키면 옆으로 펼쳐도 카드와의 거리는 그대로다
+  - **Q1 한 장으로 배치를 쟀고 배치를 정했다** (2026-12-10 · 앱 코드 변경 없음 · 배포본에 그림을 얹어 실측)
+    - **배치 = 바닥에 붙이기** — 3:2 그림을 `main` 바닥에 가로 꽉 채워 붙이고 흰 카드가 그 위를 덮는다(카드 뒤). 남는 높이는 카드와 장면 사이 하늘로 둔다 · 스크롤 0
+    - **장면 크기 = 60%** (사용자 선택) — 첫 그림은 사물 높이가 폭의 40%(위에서 39.5% 부터 시작)라 390×664 에서 카드에 닿았다(간격 −1px). 이유: 카드와 떨어져 있고 작아야 선택지를 누를 때 덜 피로하다. **실측**(`q1v3` · localhost · 카드↔사물 간격 · 사물 높이): 390×664 70 · 86 / 360×660 73 · 79 / 390×750 156 · 86 / 430×739 137 · 94 / 데스크톱 279 · 113px. `이전` 알약(Q2~)과 그 아래 왼쪽 경기장 조명탑은 390×664 에서 56px · 360×660 에서 58px 떨어진다 · 전 화면 스크롤 0 · 콘솔 오류 0
+    - **윗변 이음매 — 그림 위 25% 를 투명하게 흐린다(✅ 코드에 들어감 · `mask-t-from-75%` · 사용자가 넣기로 함)** — 그대로 두면 윗변에서 색이 4.7~8.9단계 뛴다(위·아래 6줄 평균의 차 · 390×664 6.4 · 360×660 5.5 · SE 8.9 · 390×750 4.7 · 430×739 5.8 · 데스크톱 5.3). 폰에서는 윗변이 카드 뒤라 양옆 16px 띠에만 보이지만 데스크톱(1280×900)은 카드 아래 51px 에 가로 전체로 드러나고 1:1 캡처에서도 줄이 보인다. `mask-t-from-75%`(Tailwind 4.3 에 있음 확인 = `linear-gradient(to top, black 75%, transparent 100%)`) 한 줄이면 전 화면 1.0~1.5단계(페이지 그라데이션 자체의 한 단과 같은 크기 · 같은 값을 화면에 직접 걸어 잰 것). 하늘색을 맞춰 다시 뽑는 것으로는 못 없앤다 — 페이지 하늘이 그라데이션이라 윗변이 놓이는 높이마다 색이 다르고(R 220~226), 생성기가 내는 하늘색도 뽑을 때마다 다르다(네 번 뽑아 R 224 · 228.5 · 230.5 · 230.1). 사물은 67.1% 부터라 흐리는 구간(위 25%)에 걸리지 않는다
+    - **해 보고 접은 것** — `이전` 아래 칸에 넣기(표지판이 잘린다) · 카드에 묶고 아래를 풀색으로 채우기 · 간격 상한 96px(둘 다 긴 화면에서 단색 풀밭이 길어져 어색하다 — 사용자 판단). **화면별 간격 차이는 받아들인다.** 참고로 푸망도 질문↔선택지 간격이 화면 높이에 따라 약 103 → 195px 로 변한다(같은 날 실측)
+    - **SE(375×548)** 는 아래 40px 만 보인다 — 사물(높이 82px) 윗부분은 카드에 가리고 `이전` 알약이 왼쪽 경기장 위에 놓인다(알약 자리의 93.9% 가 사물). 카드 크기가 모든 폰에서 같아(116~508) 화면 높이 차이가 전부 카드 아래에서 빠지기 때문이다(664 → 156px · 548 → 40px). **반응형으로 고치지 않고 유지한다**(2026-12-10 사용자 결정 — 고치려면 카드 높이를 건드려야 하고 9문항 × 3종 재측정이 따른다). 9장이 들어간 뒤 실기기로 보고, 거슬리면 짧은 화면에서 장면만 숨긴다(클래스 하나)
+  - ✅ **Q1 한 장이 코드로 들어갔다** (2026-12-10 · `app/football/quiz/play/QuizPlay.tsx` · **사용자가 직접 타이핑** · 구현 사양과 화면별 실측 표는 §8.3)
+    - **들어간 것** — import 2줄(`Image` · `q1Scene from "@/public/scenes/q1.webp"`) · `main` 에 `relative isolate` · `main` 맨 끝에 `{index === 0 && (<Image src={q1Scene} alt="" unoptimized loading="eager" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-auto w-full mask-t-from-75%" />)}`. 변수 이름이 `q1Scene` 인 것은 컴포넌트 안에 이미 `scene`(질문 첫 줄)이 있어서다
+    - **검증** — `scene-live.run.js` 6개 화면: Q1 에만 그림 · Q2~Q9 없음 · `이전` 으로 Q1 에 돌아오면 다시 나옴 · 전 화면 스크롤 0 · 콘솔 경고·오류 0 · 실제 마우스 클릭이 카드 버튼에 닿음 · 윗변 이음매 1.0~1.5 · 그림 주소 `/_next/static/media/q1.….webp`(변환 없음) · `pnpm lint` 통과 · `pnpm build` 통과(사용자 실행 · 6개 경로 정적)
+    - **Q2~Q9 는 지금 하늘만 보인다**(이 브랜치 전과 같다)
+    - **타이핑을 안내하며 배운 것** — ① 이 파일에는 `<main>` 이 셋이다(임시 화면 둘 + 문항 화면). "맨 아래 `</main>`"이라고만 했더니 첫 `</main>` 위에 들어갔다 → **자리를 안내할 때는 줄 번호를 준다** ② 흐름 안에 그림만 띄운 중간 상태에서 스크롤이 생기자(390×664 84px) 사용자가 고장으로 읽고 그 줄을 주석 처리했다 → **중간 상태가 깨져 보이는 단계는 합친다**(바닥에 붙이기와 카드 뒤로 보내기를 한 번에 — 따로 하면 그림이 카드 아래쪽 104px 를 덮는다) ③ 저장하면 무엇이 보일지 미리 적고, 저장 뒤에는 Claude 가 재서 표로 돌려준다 ④ 앱 코드는 요청받은 것만 건드린다(임시 미리보기에 클래스를 더 붙이려던 것은 권한에서 막혔다)
+    - **변환 스크립트는 아직 없다** — Q1 은 세션 임시 스크립트로 줄였다(1080×720 · WebP q80 · `node_modules/.pnpm/sharp@0.34.5`). **8장을 받을 때 `scripts/` 에 만든다**(`sharp` 를 devDependency 로 — `pnpm add -D sharp` 는 사용자)
+    - 실측 스크립트(로컬 · `.playwright-mcp/` · git 무시): **`scene-live.run.js`**(코드로 들어간 그림을 localhost 에서 그대로 잰다 — 간격 · 알약 · 이음매 · 스크롤 · 콘솔 · 맨 위 `TRY_MASK` 는 흐리게를 코드에 넣기 전에 미리 잴 때만 쓴다) · `scene-final.run.js`(코드 없이 배포본에 얹어 잰다 — 2~9번 그림을 코드에 넣기 전에 확인할 때)
+  - ⬜ **Q2~Q9 장면안 (2026-12-10 Claude 제안 · 사용자 확인 전)** — Q1 과 같은 규칙: 사물만(사람·글자·숫자·로고 ✗) · 풀밭 띠 위에 작게 · 위 60% 는 빈 하늘 · **두 선택지를 왼쪽·오른쪽에 하나씩, 가운데에 장면 소품**(Q1 의 옛 구장 ↔ 돔 구장처럼 화면의 좌우 카드와 같은 순서). 좌우 사물은 크기·눈에 띄는 정도를 같게 한다 — 한쪽이 더 크거나 화려하면 답을 끈다. 대포처럼 실제 구단 문장을 떠올리게 하는 사물은 피한다
+
+    | 문항 | 가운데(장면) | 왼쪽 = 왼쪽 카드 | 오른쪽 = 오른쪽 카드 |
+    |---|---|---|---|
+    | Q2 기자회견 | 마이크 놓인 회견 탁자 · 삼각대 카메라 | 낮은 벽돌 벽과 방패(철벽 수비) | 불꽃 꼬리를 단 공(화끈한 공격) |
+    | Q3 이적 예산 | 열린 금고 · 동전 더미 | 새싹 화분 셋(유망주 3명) | 받침대 위 황금 축구화 하나(슈퍼스타 1명) |
+    | Q4 훈련 | 훈련 콘 · 공 주머니 · 물병 | 자석을 줄 맞춰 붙인 빈 전술판(팀이 먼저) | 조명 하나가 비추는 공(너의 무대) |
+    | Q5 라커룸 연설 | 벤치 · 사물함 · 걸린 빈 유니폼 | 풍선 다발(오늘을 즐겨) | 금메달(무조건 승리) |
+    | Q6 선제골 | 그물에 꽂힌 공 · 빈 전광판 | 큰 자물쇠를 채운 문(걸어 잠근다) | 줄지어 날아가는 공 셋(몰아친다) |
+    | Q7 선발 명단 | 빈 칸 명단판 · 연필 | 양동이 · 물병 · 공구 상자(살림꾼) | 과녁 한가운데 꽂힌 공(해결사) |
+    | Q8 겨울 이적시장 | 눈 얹힌 표지판 · 돈다발이 든 서류 가방 | 꾸려 둔 여행 가방과 돈 자루들(보낸다) | 자물쇠 채운 유리 상자 속 축구화(지킨다) |
+    | Q9 시즌 종료 | 빈 줄 신문 더미 · 카메라 | 펼친 동화책에서 솟은 작은 성(기적의 동화) | 왕관을 얹은 큰 트로피(절대 1강) |
+
+    - **한 장씩** 뽑아 `scene-final.run.js` 로 얹어 잰 뒤 다음 장으로 — 생성기는 폭·높이를 숫자대로 따르지 않는다. **Q2 부터는 `이전` 알약이 카드 왼쪽 아래에 온다** — 왼쪽 사물이 Q1 보다 높아지면 알약에 닿는다(Q1 그림 기준 390×664 에서 알약↔사물 56px)
+    - 9장이 되면 코드는 `index === 0` 조건 대신 문항별 그림 고르기로 바뀐다(가장 단순한 안 = 그림 9개를 배열에 순서대로 적고 `index` 로 꺼내기). 변환 스크립트와 다음 문항 그림 미리 받기도 그때
+  - ✅ **공유 미리보기 이미지를 인트로 그림에 맞춰 바꿨다 — 그림 · 제목 · 설명 (PR #15 에 함께)**(2026-12-10 사용자 · 인트로 그림 `public/intro.webp` 는 좋다 — 그대로 둔다). 지금 것은 `app/football/quiz/opengraph-image.jpg`(1200×634 · 옅은 수채화풍 사람 감독 · "해외축구 팀 성향 테스트 / 감독이 되어 찾는, 나와 닮은 팀")로, 인트로(곰 캐릭터 · 파란 경기장 · "해외축구 입문테스트 / 내 운명의 팀은 어디일까?")와 화풍도 글도 다르다
+    - **새 그림을 받았다 = `reference/shareimg.png`**(1536×1024 · 3:2 · 왼쪽에 "해외축구" 알약 + "입문테스트" + "내 운명의 팀은 어디일까?" 띠, 오른쪽에 곰 캐릭터 · 글자 세 줄 모두 정확). 위에서 139px 부터 806px 을 잘라 1200×630 으로 줄이면 글·캐릭터가 다 들어가고, 가로 300px 로 줄여도 세 줄이 읽힌다(미리보기 `.playwright-mcp/share-preview-1200x630.png`). 인트로와 다른 점: 곰이 옆을 보고 입을 다물었고 몸 색이 더 갈색이다 · 외곽선이 굵은 진갈색(장면 그림 쪽 화풍). ✅ **교체했다(2026-12-10 사용자 요청 · 커밋 전)** — `app/football/quiz/opengraph-image.jpg` 를 1200×630 JPG(q86 · 106KB)로 덮어썼다(코드 변경 없음 · localhost 가 `og:image:width` 1200 · `height` 630 으로 내보냄 확인). 배포 뒤 카카오 스크랩 캐시를 지워야 카톡에 새 그림이 보인다(§8)
+    - **다른 서비스 실측(2026-12-10 · 푸망 3개 · 방구석연구소 2개 · 16Personalities · 비교판 `.playwright-mcp/ref-share-cards.png`)** — ① 다섯 개 모두 **공유 이미지 = 인트로와 같은 디자인을 가로로 다시 짠 것**(같은 제목 글씨 · 같은 배경 · 같은 그림) — 인트로와 닮은 것이 표준이다 ② 이미지 속 글은 **제목(크게) + 한 줄 질문**뿐 — 로고·문항 수·버튼 그림 없음 ③ **이미지 속 제목 = `og:title`, 이미지 속 한 줄 = `og:description`** 으로 글이 같다(예: "나를 닮은 하늘 테스트" / "나를 닮은 하늘 색깔은?") ④ 설명은 20자 안쪽의 질문형 ⑤ 크기는 2:1(600×300 · 1200×600) 또는 1.9:1(1200×630 · 1000×526), 하나는 1:1 ⑥ 카카오 공유: 푸망 = `sendDefault` 피드(제목 · 설명 · 공유 이미지 · 버튼 "나도 해보기") · 방구석연구소 = `sendCustom`(자체 템플릿) — 우리 `sendScrap` 은 버튼 글을 못 정한다(S9 에서 다시 볼 것) ⑦ 16Personalities 는 유형 페이지마다 공유 이미지가 따로 있다(결과 공유 = 결과별 이미지 · 우리 S9·S10 계획과 같다)
+    - ✅ **카드 제목·설명을 이미지 글에 맞췄다(2026-12-10 · 커밋 전)** — 사용자가 "기계적인 텍스트 교체"라며 Claude 에게 맡겼다. 옛 글 "해외축구 팀 성향 테스트 / 감독이 되어 찾는 나와 닮은 팀. 9문항 · 약 1분" → **제목 "해외축구 입문테스트" · 설명 "내 운명의 팀은 어디일까? 9문항 · 약 1분"**. 바꾼 곳 8군데: `app/football/quiz/page.tsx`(`title` · `description` · `openGraph` 둘 · 숨은 `h1`) · `opengraph-image.alt.txt` · `play/page.tsx`(`title`) · `components/ShareButtons.tsx`(X 공유 글 "해외축구 입문테스트 - 내 운명의 팀은 어디일까?"). localhost 가 내보내는 `title` · `og:title` · `og:description` · `og:image:alt` · `twitter:*` 확인
+  - **생성 프롬프트**(60% 크기 · 중간 폭 구도 · 2번부터는 `[SCENE]` 만 바꾸고 확정된 Q1 그림을 첨부해 "같은 화풍으로"). 폭을 숫자로 적어도 생성기는 정확히 따르지 않는다 — "가운데로 모아"는 19~81%, "8~92%"는 2.6~97.4% 로 나왔다. 받을 때마다 잰다
 
     ```
     [STYLE — same for all 9 images]
-    Cute flat cartoon illustration in a kawaii sticker style. Thick, rounded dark-brown outlines, bright saturated flat colors, very simple soft shading, rounded chunky shapes. Only a few large, simple objects with little fine detail, so it still reads clearly when shown small on a phone.
+    Cute flat cartoon illustration in a kawaii sticker style. Thick, rounded dark-brown outlines, bright saturated flat colors, very simple soft shading, rounded chunky shapes. Only a few simple objects with little fine detail, so it still reads clearly when shown small on a phone.
 
     [LAYOUT — same for all 9 images]
-    Wide landscape image, 3:2 aspect ratio. The background is one flat, very light sky blue (#eaf3ff) with no gradient, no clouds, no sun and no texture. The top third of the image is completely empty — only that flat background color. All objects sit in the lower half, standing on a low strip of bright green grass that runs along the whole bottom edge.
+    Wide landscape image, 3:2 aspect ratio. The background is one flat, very light sky blue (#eaf3ff) with no gradient, no clouds, no sun and no texture. The top 60% of the image is completely empty — only that flat background color. All objects are small and stand low on a strip of bright green grass that runs along the whole bottom edge. Together the objects form one loose group that is centered and about three quarters of the image width (from about 11% to 89%) — neither bunched tightly in the middle nor stretched out to the edges. The outer eighth of the image on the far left and on the far right shows only the plain sky and the flat grass strip. The tallest object is no taller than one third of the image height.
 
-    [SCENE — Q1: choosing your first club]
-    In the foreground on the grass: a wooden signpost with three blank arrow boards pointing in different directions, a small brown travel suitcase, and a classic black-and-white football resting beside it. In the distance, two small cute football stadiums with floodlights sit on low green hills, each reached by a winding path.
+    [SCENE — Q1: choosing your first club]  (q1v2.png 를 첨부하고 고칠 때의 문장)
+    Use the attached image as the base: keep its art style, the signpost, the suitcase, the football and the grass exactly as they are. Change only the two stadiums:
+    1. Position — move each stadium hill inward, toward the center, by about one third of a hill's width, so that the inner foot of each hill almost touches the suitcase or the football, and a clear empty margin is left at both edges of the image.
+    2. Left stadium — a classic, old-fashioned ground in blue: a low round open bowl with a row of small arched openings along its wall, a white rim, and two old-style floodlight towers.
+    3. Right stadium — a modern arena in orange: a smooth, rounded dome-like roof with no floodlight towers, and one wide dark glass band across the front.
+    The two stadiums must look clearly different from each other in both color and shape, but stay the same small size as now, each on a low green hill with a short winding path.
 
     [DO NOT INCLUDE]
     No people, no characters, no animals. No text, letters, numbers or symbols anywhere — the signboards are blank. No logos, crests, flags or badges. Nothing that resembles a real club or a real stadium.
     ```
 
   - 화풍 기준은 인트로 그림(굵은 진갈색 외곽선 · 납작한 밝은 색 · 둥근 스티커풍). 인트로의 곰 캐릭터는 넣지 않는다(§8.3 조건 — 사물만)
-  - 넣는 방법은 §8.3 "넣을 때의 계획"(정적 import · `unoptimized` · 흐름 배치 · `alt=""`) — **코드 전에 Next 16 문서 재확인**. 앱 코드는 사용자가 타이핑한다
+  - 넣는 방법은 **§8.3 에 구현대로 적었다**(2026-12-10 — 배치 · 흐리게 · 그림 조건 "위 60% 는 빈 하늘" · 넣는 법 · 화면별 실측 표 · SE 유지 결정 · 기각한 흐름 배치). Next 16 에서는 `priority` 가 `preload` 로 바뀌었고, 첫 화면 그림에는 `loading="eager"` 를 쓴다(문서 `node_modules/next/dist/docs/01-app/03-api-reference/02-components/image.md`). 앱 코드는 사용자가 타이핑한다
 - ⚠️ **Q1 선택지 순서 = 답코드 첫 자리**(0=ETC · 1=EPL · 2=ALL · §3.1). 결과 화면(S8)이 나간 뒤에는 못 바꾼다 — 바꾸면 `scripts/audit-answer-code.ts` 의 기대값도 함께
 - ⚠️ **문구·간격·글 크기를 바꾸면 9문항 × 3종 재측정** — 질문은 최대 2줄(3줄이면 질문 칸을 넘친다) · 선택지 설명은 `\n` 으로 2줄
 - **실기기 뷰포트 3종**: **390×664**(iPhone Safari 가시 영역) · **360×660**(Android) · **375×548**(SE). 844·932 같은 전체 높이로 재면 틀린다 — 브라우저 UI 를 뺀 값이 아니다

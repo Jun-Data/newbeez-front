@@ -111,7 +111,9 @@ export default function QuizPlay() {
           key={question.id}
           className="flex h-27 flex-col items-center justify-center gap-1.5 text-center animate-rise"
         >
-          <p className="text-[18px] font-semibold text-[#6b6575]">{scene}</p>
+          <p className="bg-[linear-gradient(transparent_54%,#d6e98a_54%,#d6e98a_92%,transparent_92%)] px-1 text-[18px] font-bold text-[#2c2735]">
+            {scene}
+          </p>
           <h1 className="text-3xl font-extrabold text-balance">{ask}</h1>
         </div>
         {question.kind === "league" ? (

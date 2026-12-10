@@ -8,9 +8,9 @@
 > - MVP 이후 기능 → [docs/FUTURE.md](docs/FUTURE.md)
 > - 작업 규칙(역할·커밋·브랜치) → [CLAUDE.md](CLAUDE.md)
 
-**마지막 업데이트: 2026-12-10** — **진행 화면 카드형 개편 완료**(Q1~Q9 같은 틀 · 좌우 카드 + 원 버튼 · 엠블럼 · 고를 때 효과 · 장면 글 형광펜 — 사양은 ARCHITECTURE §8.1~8.3) → **PR #13 병합·배포 (2026-12-10)**. 배포본에서 9문항 흐름·콘솔 오류 0 확인(playwright) · ⬜ 폰 확인은 아직. **다음은 S8(결과 화면).** 장면 그림(배경의 둘째 겹)은 그림이 준비되면 별도 브랜치로 — 없어도 화면은 동작한다
-`main` = `9d42244`(PR #13). 작업 브랜치 없음 — **S8 은 새 브랜치·새 세션에서 시작한다.** 조각 커밋 36개는 PR 전에 7개로 묶었다(옛 36개는 로컬 `backup/scale-pill-buttons` — 지워도 된다) · **2026-12-10 정리**: `.playwright-mcp/` 의 시안·캡처·자동 기록 1,057개(40MB) 삭제 — 실측 스크립트 3개와 그래프 비교안만 남김 · `.agents/` · `reference/` 의 중복 html · 병합된 `feat/intro-image` 브랜치(로컬·원격) 삭제 · `.next/`(캐시 1.47GB) 삭제 — 개발 서버를 끈 뒤에만 지울 수 있고 `pnpm dev`·`pnpm build` 가 다시 만든다
-**🌐 배포: https://www.newbeez.kr** (Vercel · `main` 푸시 → 자동 배포)
+**마지막 업데이트: 2026-12-10** — **진행 화면 카드형 개편 완료 · 배포**(PR #13 · 사양은 ARCHITECTURE §8.1~8.3) · 배포본 9문항 흐름·콘솔 오류 0(playwright) · ✅ 폰 확인(사용자). **다음은 장면 그림 9장**(S7.6 · 배경의 둘째 겹 — 2026-12-10 사용자 결정: 9장으로 간다) → 그 뒤 **참여자 수 연동** → **S8(결과 화면)**
+`main` = `b4df982`(PR #14 · 문서). 작업 브랜치 **`feat/quiz-scene`**(장면 그림 · 2026-12-10 생성 · 아직 문서 커밋뿐). 다른 브랜치는 없다 — 병합된 `feat/scale-pill-buttons` · `docs/handoff-after-pr13` 와 옛 36커밋 백업 `backup/scale-pill-buttons` 는 2026-12-10 삭제(백업의 끝 내용이 `main` 과 같음을 확인한 뒤). 같은 날 정리: `.playwright-mcp/` 시안·캡처 1,057개 삭제(실측 스크립트와 그래프 비교안만 남김) · `.next/` 캐시 삭제(`pnpm dev`·`pnpm build` 가 다시 만든다)
+**🌐 배포: https://www.newbeez.kr** (Vercel · `main` 푸시 → 자동 배포) — Vercel 프로젝트는 **`newbeez-front` 하나**. 같은 레포를 보던 옛 프로젝트 `newbeez`(`newbeez.vercel.app`)는 2026-12-10 삭제 — 그 전까지 push 마다 배포가 두 번 돌았다. 환경 변수(`NEXT_PUBLIC_KAKAO_JS_KEY` · 연동 때 넣을 백엔드 주소)는 `newbeez-front` 에 넣는다
 
 ---
 
@@ -32,8 +32,8 @@
 | **S6** | quiz-scale — 퀴즈 화면 디자인 (세로축) | ✅ a·b — 화면은 2026-12 카드형 개편으로 대체 |
 | **S7** | quiz-flow — 화면 정리 + 문항 문구 | ✅ PR #9 · #11 (2026-11-22) |
 | **S7.5** | quiz-cards — **진행 화면 카드형 개편** (`feat/scale-pill-buttons`) | ✅ PR #13 (2026-12-10) |
-| S7.6 | quiz-scene — 장면 그림 9장 (배경의 둘째 겹) | ⬜ 그림 대기 · 출시 필수 아님 |
-| S8 | result — 결과 화면 + 4축 다이아몬드 | ⬜ **다음** |
+| **S7.6** | quiz-scene — 장면 그림 9장 (배경의 둘째 겹 · `feat/quiz-scene`) | 🟡 **다음** — Q1 그림 1장 생성됨 · 넣어서 재는 것부터 |
+| S8 | result — 결과 화면 + 4축 다이아몬드 | ⬜ 장면 그림 · 참여자 수 연동 다음 |
 | S9·S10 | share — 카카오 SDK · 동적 OG 이미지 | ⬜ |
 | F6 | 백엔드 — 참여 기록·참여자 수 API ✅ · **D1 첫 배포 진행 중** · F7(`team_results`) ⬜ | 🟡 상세는 백엔드 `HANDOFF.md` |
 
@@ -58,12 +58,35 @@
 
 - ✅ **한 것** — 9문항 공통 틀(흰 카드 · 질문 칸 108 고정) · Q2~Q9 좌우 카드 + 원 버튼 4개 · Q1 도 같은 모습 · 엠블럼(`Emblem.tsx`) · 고를 때 효과(튐 · 0.2초 잠금 · 진행 바의 공과 골대 · 떠오름) · 장면 글 형광펜 · `이전` 알약 · Zustand → `useState` · `short:` 제거
 - ✅ **실측 (2026-12-10)** — 390×664 · 360×660 · 375×548 모두 흰 카드 116~508 · 스크롤 0 · `tsc`·`eslint` 통과 · 감사 2종 통과(왕복 196,608건)
-- ⬜ **남은 것** — **폰으로 확인**(`www.newbeez.kr`)
+- ✅ **폰 확인** (2026-12-10 · 사용자 · `www.newbeez.kr`)
 - ⬜ **검토에서 나온 것** (2026-12-10 · 배포본 실측 · 출시를 막는 것은 없다)
   - **키보드** — 원 버튼에 포커스를 둔 채 Enter 를 누르고 있으면 같은 자리 답으로 끝까지 넘어간다(0.2초 잠금은 `pointer-events` 라 키보드를 못 막고, `ScaleButtons` 가 문항이 바뀌어도 그대로라 포커스가 남는다). 터치는 해당 없다. `<ScaleButtons key={question.id} …>` 한 줄이면 문항마다 새로 만들어져 포커스가 풀린다 — **S8 첫 조각에서 `QuizPlay` 를 고칠 때 함께**
   - **360 미만 폭** — 344: 5문항에서 선택지 설명이 3줄(셋째 줄이 카드 아랫변에 닿음) · 320: Q8 질문이 3줄이라 질문 칸을 16.5px 넘쳐 엠블럼에 닿는다. 360 이상은 9문항 모두 정상. 기준 3종 밖이라 급하지 않다 — 고친다면 **문구 줄이기부터**(ARCHITECTURE §8.2)
   - **임시 완료 화면** — 주소 표기가 `?a=` 다(규격은 `#a=` · §3.1). 같은 조건의 죽은 코드도 남아 있다. 둘 다 S8 에서 화면째 지운다
-- ⬜ **장면 그림 9장** — 배경의 둘째 겹(§8.3). Q2 한 장으로 윗변 이음매부터 시험한다. 그림이 들어가면 좌우 카드 색 · `이전` 알약 가독성을 다시 본다
+- 🟡 **장면 그림 9장 — 다음 작업** (배경의 둘째 겹 · §8.3 · 2026-12-10 사용자 결정: 9장)
+  - **Q1 그림이 나왔다**(1536×1024 · 갈림길 표지판 + 여행 가방 + 공 + 멀리 경기장 둘 · 조건 통과: 3:2 · 위 1/3 비어 있음 · 사람·글자·로고 없음). 원본은 **`reference/scenes/q1.png`** 에 둔다(git 무시 폴더 — 사용자가 저장). Claude 가 1080×720 WebP 로 줄인다(`node_modules/.pnpm/sharp@0.34.5`)
+  - **첫 단계 = Q1 한 장만 넣어서 잰다. 그 결과가 나오기 전에는 나머지 8장을 만들지 않는다** — 배치 조건이 바뀔 수 있다
+    - ① **윗변 이음매** — 그림 바탕색이 페이지 색보다 조금 짙어 보인다(눈대중 · 파일로 재야 한다). 페이지 색은 세로 그라데이션이라 그림 윗변이 놓이는 높이마다 다르다 → 색을 맞추는 안과 윗변을 서서히 투명하게 하는 안을 실측으로 비교
+    - ② **폰마다 보이는 높이** — 계산(실측 전): `이전` 아래 빈 자리가 390×664 에서 128px 인데 가로를 꽉 채운 3:2 그림은 260px → 아래 절반쯤만 보인다. 375×548 에서는 12px. 이 그림은 사물이 위에서 40% 지점부터 시작해 **표지판 맨 위 판이 잘릴 수 있다** → 잘리면 2번부터 프롬프트의 "lower half" 를 더 아래로 고친다
+    - ③ `이전` 알약과 겹치는지 · 좌우 카드 색(왼쪽 연파랑이 묻히는지)
+  - **생성 프롬프트**(Q1 에 쓴 것 · 2번부터는 `[SCENE]` 만 바꾸고 Q1 그림을 첨부해 "같은 화풍으로")
+
+    ```
+    [STYLE — same for all 9 images]
+    Cute flat cartoon illustration in a kawaii sticker style. Thick, rounded dark-brown outlines, bright saturated flat colors, very simple soft shading, rounded chunky shapes. Only a few large, simple objects with little fine detail, so it still reads clearly when shown small on a phone.
+
+    [LAYOUT — same for all 9 images]
+    Wide landscape image, 3:2 aspect ratio. The background is one flat, very light sky blue (#eaf3ff) with no gradient, no clouds, no sun and no texture. The top third of the image is completely empty — only that flat background color. All objects sit in the lower half, standing on a low strip of bright green grass that runs along the whole bottom edge.
+
+    [SCENE — Q1: choosing your first club]
+    In the foreground on the grass: a wooden signpost with three blank arrow boards pointing in different directions, a small brown travel suitcase, and a classic black-and-white football resting beside it. In the distance, two small cute football stadiums with floodlights sit on low green hills, each reached by a winding path.
+
+    [DO NOT INCLUDE]
+    No people, no characters, no animals. No text, letters, numbers or symbols anywhere — the signboards are blank. No logos, crests, flags or badges. Nothing that resembles a real club or a real stadium.
+    ```
+
+  - 화풍 기준은 인트로 그림(굵은 진갈색 외곽선 · 납작한 밝은 색 · 둥근 스티커풍). 인트로의 곰 캐릭터는 넣지 않는다(§8.3 조건 — 사물만)
+  - 넣는 방법은 §8.3 "넣을 때의 계획"(정적 import · `unoptimized` · 흐름 배치 · `alt=""`) — **코드 전에 Next 16 문서 재확인**. 앱 코드는 사용자가 타이핑한다
 - ⚠️ **Q1 선택지 순서 = 답코드 첫 자리**(0=ETC · 1=EPL · 2=ALL · §3.1). 결과 화면(S8)이 나간 뒤에는 못 바꾼다 — 바꾸면 `scripts/audit-answer-code.ts` 의 기대값도 함께
 - ⚠️ **문구·간격·글 크기를 바꾸면 9문항 × 3종 재측정** — 질문은 최대 2줄(3줄이면 질문 칸을 넘친다) · 선택지 설명은 `\n` 으로 2줄
 - **실기기 뷰포트 3종**: **390×664**(iPhone Safari 가시 영역) · **360×660**(Android) · **375×548**(SE). 844·932 같은 전체 높이로 재면 틀린다 — 브라우저 UI 를 뺀 값이 아니다

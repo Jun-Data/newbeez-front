@@ -33,7 +33,7 @@ export default function ShareButtons() {
 
   function shareX() {
     const params = new URLSearchParams({
-      text: "해외축구 팀 성향 테스트 - 감독이 되어 찾는 나의 팀",
+      text: "해외축구 입문테스트 - 내 운명의 팀은 어디일까?",
       url: window.location.href,
     });
     window.open(

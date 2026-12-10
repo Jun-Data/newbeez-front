@@ -6,11 +6,11 @@ import ShareButtons from "@/components/ShareButtons";
 import ParticipantCount from "./_components/ParticipantCount";
 
 export const metadata: Metadata = {
-  title: "해외축구 팀 성향 테스트",
-  description: "감독이 되어 찾는 나와 닮은 팀. 9문항 · 약 1분",
+  title: "해외축구 입문테스트",
+  description: "내 운명의 팀은 어디일까? 9문항 · 약 1분",
   openGraph: {
-    title: "해외축구 팀 성향 테스트",
-    description: "감독이 되어 찾는 나와 닮은 팀. 9문항 · 약 1분",
+    title: "해외축구 입문테스트",
+    description: "내 운명의 팀은 어디일까? 9문항 · 약 1분",
     siteName: "Newbeez",
     type: "website",
     locale: "ko_KR",
@@ -20,7 +20,7 @@ export default function QuizIntroPage() {
   return (
     <div className="mx-auto flex w-full max-w-lg flex-1 flex-col bg-[#b0cd2a]">
       <main className="flex flex-1 flex-col">
-        <h1 className="sr-only">해외축구 팀 성향 테스트</h1>
+        <h1 className="sr-only">해외축구 입문테스트</h1>
 
         <Image
           src={quizStartImage}

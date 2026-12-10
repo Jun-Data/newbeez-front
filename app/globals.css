@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@custom-variant short (@media (max-height: 600px));
 
 :root {
   --background: #ffffff;
@@ -12,6 +11,28 @@
   --font-sans:
     var(--font-pretendard), -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: var(--font-ssurround), var(--font-sans);
+  --animate-pop: pop 200ms ease-out;
+  --animate-rise: rise 220ms ease-out;
+}
+
+@keyframes pop {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: var(--pop, 1.25);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 
 body {

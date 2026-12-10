@@ -3,8 +3,8 @@
 import { useId } from "react";
 
 interface QuizProgressProps {
-  readonly index: number; // 현재 문항 (0부터)
-  readonly total: number; // 전체 문항 수
+  done: number; // 푼 문항 수 (0 ~ total)
+  total: number; // 전체 문항 수
 }
 
 /** 공의 실루엣. 클립·흰 바탕·테두리 세 곳에서 재사용한다 */
@@ -25,11 +25,18 @@ const BALL_PATCHES = [
 const BAR_CAPSULE =
   "M8.5 -0.16 Q26.2 -0.16 43.9 -0.24 Q61.6 -0.24 79.2 -0.06 Q96.9 -0.06 114.6 -0.21 Q132.3 -0.21 150.0 -0.26 Q167.7 -0.26 185.4 -0.06 Q203.1 -0.06 220.8 0.25 Q238.4 0.25 256.1 0.18 Q273.8 0.18 291.5 0.16 A6.5 6.5 0 0 1 291.5 13.18 Q273.8 13.18 256.1 13.20 Q238.4 13.20 220.8 13.26 Q203.1 13.26 185.4 12.83 Q167.7 12.83 150.0 12.76 Q132.3 12.76 114.6 12.80 Q96.9 12.80 79.2 12.87 Q61.6 12.87 43.9 13.02 Q26.2 13.02 8.5 12.83 A6.5 6.5 0 0 1 8.5 -0.16Z";
 
+/** 옆에서 본 골대. 흰 바탕·클립·테두리 세 곳에서 재사용한다 */
+const GOAL_FRAME = "M3.1 33.9Q2.7 18 3.2 2.3Q12.5 2 22.1 2.6Q33.4 18.4 44 33.7";
+
+/** 그물 — 6.5px 간격의 사선 두 방향. 골대 밖으로 나간 부분은 클립으로 잘린다 */
+const GOAL_NET =
+  "M-29.5 0l36 36M-23 0l36 36M-16.5 0l36 36M-10 0l36 36M-3.5 0l36 36M3 0l36 36M9.5 0l36 36M16 0l36 36M9.5 0l-36 36M16 0l-36 36M22.5 0l-36 36M29 0l-36 36M35.5 0l-36 36M42 0l-36 36M48.5 0l-36 36M55 0l-36 36M61.5 0l-36 36M68 0l-36 36M74.5 0l-36 36";
+
 const INK = "#2c2735";
 const TRACK = "#ebeceb";
 const FILL = "#b0cd2a";
 
-function SoccerBall({ size }: { readonly size: number }) {
+function SoccerBall({ size }: { size: number }) {
   const clipId = useId();
 
   return (
@@ -62,7 +69,7 @@ function SoccerBall({ size }: { readonly size: number }) {
   );
 }
 
-function Capsule({ fill }: { readonly fill: string }) {
+function Capsule({ fill }: { fill: string }) {
   return (
     <svg
       viewBox="0 0 300 16"
@@ -82,24 +89,57 @@ function Capsule({ fill }: { readonly fill: string }) {
   );
 }
 
-export default function QuizProgress({ index, total }: QuizProgressProps) {
-  const step = Math.min(index + 1, total);
-  const percent = (step / total) * 100;
+function Goal() {
+  const clipId = useId();
 
   return (
-    <div className="relative flex h-7 items-center">
+    <svg
+      width={47}
+      height={36}
+      viewBox="0 0 47 36"
+      fill="none"
+      className="absolute top-1/2 -right-7 -translate-y-1/2"
+    >
+      <defs>
+        <clipPath id={clipId}>
+          <path d={GOAL_FRAME} />
+        </clipPath>
+      </defs>
+      <path d={GOAL_FRAME} fill="#fff" />
+      <path
+        d={GOAL_NET}
+        clipPath={`url(#${clipId})`}
+        stroke={INK}
+        strokeOpacity={0.3}
+      />
+      <path
+        d={GOAL_FRAME}
+        stroke={INK}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default function QuizProgress({ done, total }: QuizProgressProps) {
+  const percent = (done / total) * 100;
+
+  return (
+    <div className="relative mr-6.5 ml-3.5 flex h-7 items-center">
       <Capsule fill={TRACK} />
 
       <div
-        className="absolute inset-0 flex items-center"
+        className="absolute inset-0 flex items-center transition-[clip-path] duration-300 ease-out"
         style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
       >
         <Capsule fill={FILL} />
       </div>
-
+      <Goal />
       <span
-        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ left: `${percent}%` }}
+        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-[left,rotate] duration-300 ease-out"
+        style={{ left: `${percent}%`, rotate: `${done * 160}deg` }}
       >
         <SoccerBall size={28} />
       </span>

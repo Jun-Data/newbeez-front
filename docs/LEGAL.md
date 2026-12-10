@@ -1,8 +1,8 @@
-# 권리·법적 근거 기록 — 팀 이미지 · 임베드 · 수익화
+# 권리·법적 근거 기록 — 팀 이미지 · 임베드 · 수익화 · 글꼴
 
 > **범위**: 2026-10-14 ~ 10-20 에 조사·검증한 내용과 그 출처. **결정과 규칙은 [ARCHITECTURE.md](ARCHITECTURE.md) §4.7·§5.1·§7 과 [FUTURE.md](FUTURE.md) §3·§6 에 있고, 여기엔 "왜" 와 "어디서 확인했나" 만 둔다.**
 > 작성자는 변호사·변리사가 아니다 — **법률 자문이 아니다.** 수익화 직전에 전문가 확인 1회를 전제로 한다(§6).
-> 최종 갱신: 2026-10-20 (검증: 6개 관점 교차 검토 → 지적 41건 → 반박 검증 후 37건 유지·4건 반박·추가 5건)
+> 최종 갱신: 2026-12-10 (§9 글꼴·아이콘 추가) · 2026-10-20 (검증: 6개 관점 교차 검토 → 지적 41건 → 반박 검증 후 37건 유지·4건 반박·추가 5건)
 
 ---
 
@@ -142,3 +142,21 @@
 **플랫폼** — Instagram 이용약관 · Meta Developer Policies · Platform Terms · Instagram oEmbed 문서 · Meta 블로그 2026-06-15 Tokenless oEmbed · Meta Instagram Brand Resources · Instagram 고객센터 252460186989212(퍼가기 해제) · `https://www.instagram.com/embed.js` 소스 · Google Publisher Policies(replicated content 11190248 · privacy disclosures 10437794) · AdSense 1348695 · 카카오 애드핏 이용약관·운영정책 · 토스페이먼츠 약관·빌링 문서 · Buy Me a Coffee 지급 국가 문서 · Vercel Fair Use Guidelines · Oracle Always Free Resources(idle reclamation) · Next.js ISR·revalidatePath·CSP 문서 · Flyway versioned/repeatable migrations · MySQL 8.4 implicit commit·CHECK 제약 · web.dev CLS/LCP
 **해외 판례** — CJEU C-348/13 BestWater · C-392/19 VG Bild-Kunst · C-40/17 Fashion ID · ECJ C-206/01 Arsenal v Reed · 9th Cir. Hunley v. Instagram (2023)
 **실측** — 2026-10-20 Playwright(Chromium 390px · 격리 컨텍스트) · curl(iOS UA) · footballfashion.org WP API 로 15팀 기사 수집
+
+---
+
+## 9. 글꼴 · 아이콘 (2026-12-10 추가)
+
+팀 이미지와 별개로, 앱에 **함께 실려 나가는** 남의 저작물은 글꼴 2종과 아이콘 묶음 하나다. 셋 다 상업 사용·수정·재배포가 허용되는 라이선스다.
+
+| | 출처 | 라이선스 | 우리가 한 일 |
+|---|---|---|---|
+| **Pretendard** (400·600·700·800) | 길형진 · `github.com/orioncactus/pretendard` | SIL OFL 1.1 | 한글 2,780자 등으로 줄인 서브셋 woff2 4파일(`app/fonts/`) |
+| **Cafe24 써라운드** (선택지 제목) | 카페24 · `fonts.cafe24.com` · 배포 묶음 `Cafe24Ssurround-v2.0.zip` | SIL OFL 1.1 (묶음 속 License PDF) | ttf 를 fontTools 로 Pretendard 서브셋과 같은 글자만 남겨 woff2 로 — 391,868B → 160,544B |
+| **Phosphor Icons** | `@phosphor-icons/react` 2.1.10 (npm) | MIT | 패키지에서 import 만 한다. 파일을 따로 두지 않는다 |
+
+- **써라운드 사용 조건** (2026-12-07 `fonts.cafe24.com` 의 "폰트 라이선스 안내" 에서 직접 확인) — 상업적 사용 무료 · 웹폰트 포함 사용 범위 제한 없음 · 수정·재배포 가능(수정본도 OFL) · **글꼴 파일 자체를 유료로 팔 수 없음** · 결과물이 카페24 프로모션에 쓰일 수 있음
+- **OFL 의 요점** — 글꼴을 다시 배포할 때 저작권 고지와 라이선스를 함께 둔다. 써라운드의 License PDF 는 전문을 넣기 어려우면 출처 표기를 권한다 → **이 절이 그 기록이다**
+- **아이콘은 팀 이미지 규칙과 무관하다** — Phosphor 는 벽·불·자물쇠 같은 일반 사물 그림이다. 진행 화면의 `Emblem` 컴포넌트는 방패 모양 받침에 그 아이콘을 넣은 **우리 도형**이고 구단 엠블럼이 아니다. "엠블럼 없음"([ARCHITECTURE §4.7](ARCHITECTURE.md))은 구단의 권리물을 두지 않는다는 규칙이며 그대로 유효하다 — 특정 구단의 엠블럼 윤곽·색 조합을 흉내 내지 않는다
+- ⬜ **미확인** — 두 글꼴이 Reserved Font Name 을 선언했는지. 선언한 글꼴의 수정본(서브셋도 수정본이다)은 그 이름을 쓸 수 없다(OFL-FAQ). 선언돼 있으면 서브셋 파일 안의 글꼴 이름을 바꾼다 — 화면 표시는 `next/font/local` 이 만든 이름을 쓰므로 영향 없다
+- ⬜ **사이트 안 고지는 아직 없다** — 푸터·`/privacy` 를 만드는 S8 에서 "오픈소스 고지"(글꼴 2종 · 아이콘) 한 줄을 넣을지 정한다

@@ -1,27 +1,41 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState } from "react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { QUESTIONS } from "@/lib/questions";
-import BipolarScale from "./_components/BipolarScale";
+import PoleCards from "./_components/PoleCards";
 import { encodeAnswerCode } from "@/lib/answer-code";
 import { matchTeam } from "@/lib/scoring";
-import { toMatchInput, useQuizStore } from "./_store";
+import type { ScaleId } from "@/lib/scoring";
+import type { ChoiceIndex, LeagueFilter } from "@/lib/types";
+import { toMatchInput } from "./_answers";
 import QuizProgress from "./_components/QuizProgress";
 import CardChoices from "./_components/CardChoices";
+import ScaleButtons from "./_components/ScaleButtons";
 
 export default function QuizPlay() {
-  const index = useQuizStore((s) => s.index);
-  const league = useQuizStore((s) => s.league);
-  const choices = useQuizStore((s) => s.choices);
-  const setLeague = useQuizStore((s) => s.setLeague);
-  const setChoice = useQuizStore((s) => s.setChoice);
-  const goBack = useQuizStore((s) => s.goBack);
-  const goNext = useQuizStore((s) => s.goNext);
-  const reset = useQuizStore((s) => s.reset);
-
-  // 스토어는 컴포넌트 밖 싱글턴이라 화면을 떠나도 값이 남는다.
-  // 나갈 때 비워두면 다음 진입이 항상 Q1 부터다.
-  useEffect(() => reset, [reset]);
+  const [index, setIndex] = useState(0);
+  const [locked, setLocked] = useState(false);
+  const [league, setLeague] = useState<LeagueFilter | null>(null);
+  const [choices, setChoices] = useState<Partial<Record<ScaleId, ChoiceIndex>>>(
+    {},
+  );
+  const setChoice = (id: ScaleId, choice: ChoiceIndex) =>
+    setChoices({ ...choices, [id]: choice });
+  const goBack = () => setIndex(Math.max(index - 1, 0));
+  const goNext = () => setIndex(Math.min(index + 1, QUESTIONS.length));
+  const goNextSoon = () => {
+    setLocked(true);
+    setTimeout(() => {
+      setLocked(false);
+      goNext();
+    }, 200);
+  };
+  const reset = () => {
+    setIndex(0);
+    setLeague(null);
+    setChoices({});
+  };
 
   // ⚠️ 임시 확인용 화면 — S8 에서 결과 페이지로 이동하도록 통째로 교체된다
   if (index >= QUESTIONS.length) {
@@ -82,40 +96,61 @@ export default function QuizPlay() {
   }
 
   const question = QUESTIONS[index];
+  const [scene, ask] = question.prompt.split("\n");
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-4 py-3 short:py-2">
-      <QuizProgress index={index} total={QUESTIONS.length} />
-      <h1 className="mt-4 text-center text-xl font-bold text-balance whitespace-pre-line">
-        {question.prompt}
-      </h1>
-      {question.kind === "league" ? (
-        <CardChoices
-          options={question.options}
-          selected={league}
-          onSelect={(value) => {
-            setLeague(value);
-            goNext();
-          }}
-        />
-      ) : (
-        <BipolarScale
-          negative={question.negative}
-          positive={question.positive}
-          selected={choices[question.id]}
-          onSelect={(choice) => {
-            setChoice(question.id, choice);
-            goNext();
-          }}
-        />
-      )}
+    <main
+      className={`mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
+    >
+      <QuizProgress
+        done={locked ? index + 1 : index}
+        total={QUESTIONS.length}
+      />
+      <div className="mt-5 rounded-[28px] bg-white px-3 pt-4 pb-5 shadow-[0_8px_24px_rgba(44,39,53,0.1)]">
+        <div
+          key={question.id}
+          className="flex h-27 flex-col items-center justify-center gap-1.5 text-center animate-rise"
+        >
+          <p className="bg-[linear-gradient(transparent_54%,#d6e98a_54%,#d6e98a_92%,transparent_92%)] px-1 text-[18px] font-bold text-[#2c2735]">
+            {scene}
+          </p>
+          <h1 className="text-3xl font-extrabold text-balance">{ask}</h1>
+        </div>
+        {question.kind === "league" ? (
+          <CardChoices
+            options={question.options}
+            selected={league}
+            onSelect={(value) => {
+              setLeague(value);
+              goNextSoon();
+            }}
+          />
+        ) : (
+          <>
+            <PoleCards
+              key={question.id}
+              questionId={question.id}
+              negative={question.negative}
+              positive={question.positive}
+            />
+            <ScaleButtons
+              selected={choices[question.id]}
+              onSelect={(choice) => {
+                setChoice(question.id, choice);
+                goNextSoon();
+              }}
+            />
+          </>
+        )}
+      </div>
       {index > 0 && (
         <button
           type="button"
           onClick={goBack}
-          className="mt-1 self-start text-sm"
+          className="mt-1 flex h-6 items-center gap-1 self-start rounded-full border-[1.5px] border-[#dedce4] bg-white pr-2.5 pl-2 text-[13px] font-semibold shadow-[0_3px_10px_rgba(44,39,53,0.1)]"
         >
-          ← 이전
+          <ArrowLeftIcon size={13} weight="bold" />
+          이전
         </button>
       )}
     </main>

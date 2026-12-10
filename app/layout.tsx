@@ -21,8 +21,20 @@ const pretendard = localFont({
       weight: "700",
       style: "normal",
     },
+    {
+      path: "./fonts/Pretendard-ExtraBold.subset.woff2",
+      weight: "800",
+      style: "normal",
+    },
   ],
   variable: "--font-pretendard",
+  display: "swap",
+});
+
+const ssurround = localFont({
+  src: "./fonts/Cafe24Ssurround.subset.woff2",
+  weight: "700",
+  variable: "--font-ssurround",
   display: "swap",
 });
 
@@ -42,11 +54,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${pretendard.variable} h-full antialiased`}>
+    <html
+      lang="ko"
+      className={`${pretendard.variable} ${ssurround.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col break-keep">
         <div className="mx-auto flex w-full max-w-lg flex-1 flex-col">
-          <header className="flex h-14 short:h-8 items-center justify-center bg-white">
-            <Image src={logo} alt="newbeez" className="h-8 short:h-6 w-auto" />
+          <header className="flex h-14 items-center justify-center bg-white">
+            <Image src={logo} alt="newbeez" className="h-8 w-auto" />
           </header>
           {children}
         </div>

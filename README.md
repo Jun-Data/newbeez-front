@@ -12,7 +12,7 @@
 |---|---|
 | 프레임워크 | **Next.js 16** (App Router) · React 19 · TypeScript |
 | 스타일 | **Tailwind CSS v4** |
-| 상태 | **Zustand 5** (퀴즈 답) |
+| 상태 | React `useState` (퀴즈 답 — 진행 화면 안에서만 필요해 전역 스토어 없음) |
 | 패키지 매니저 | **pnpm** — npm·yarn 사용 금지 |
 | 백엔드 | 별도 레포 [newbeez-back](https://github.com/Jun-Data/newbeez-back) (Spring Boot · MySQL) |
 

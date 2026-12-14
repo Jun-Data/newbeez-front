@@ -3,6 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import q1Scene from "@/public/scenes/q1.webp";
+import q2Scene from "@/public/scenes/q2.webp";
+import q3Scene from "@/public/scenes/q3.webp";
+import q4Scene from "@/public/scenes/q4.webp";
+import q5Scene from "@/public/scenes/q5.webp";
+import q6Scene from "@/public/scenes/q6.webp";
+import q7Scene from "@/public/scenes/q7.webp";
+import q8Scene from "@/public/scenes/q8.webp";
+import q9Scene from "@/public/scenes/q9.webp";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { QUESTIONS } from "@/lib/questions";
 import PoleCards from "./_components/PoleCards";
@@ -14,6 +22,18 @@ import { toMatchInput } from "./_answers";
 import QuizProgress from "./_components/QuizProgress";
 import CardChoices from "./_components/CardChoices";
 import ScaleButtons from "./_components/ScaleButtons";
+
+const SCENES = [
+  q1Scene,
+  q2Scene,
+  q3Scene,
+  q4Scene,
+  q5Scene,
+  q6Scene,
+  q7Scene,
+  q8Scene,
+  q9Scene,
+];
 
 export default function QuizPlay() {
   const [index, setIndex] = useState(0);
@@ -99,10 +119,11 @@ export default function QuizPlay() {
 
   const question = QUESTIONS[index];
   const [scene, ask] = question.prompt.split("\n");
+  const sceneImage = SCENES[index];
 
   return (
     <main
-      className={`relative isolate mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#cfe6ff] to-[#eef6ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
+      className={`relative isolate mx-auto flex w-full max-w-lg flex-1 flex-col bg-linear-to-b from-[#b3e6ff] to-[#e6f7ff] px-4 py-3 ${locked ? "pointer-events-none" : ""}`}
     >
       <QuizProgress
         done={locked ? index + 1 : index}
@@ -155,9 +176,9 @@ export default function QuizPlay() {
           이전
         </button>
       )}
-      {index === 0 && (
+      {sceneImage && (
         <Image
-          src={q1Scene}
+          src={sceneImage}
           alt=""
           unoptimized
           loading="eager"

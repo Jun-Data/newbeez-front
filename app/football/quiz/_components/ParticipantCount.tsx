@@ -1,10 +1,33 @@
-// 참여자 수 — 백엔드 연결 시 구현 (docs/ARCHITECTURE.md §4.3, §6)
-//
-// - 반드시 CSR: 마운트 후 GET /api/v1/participants/count 조회
-// - 백엔드가 죽어도 이 줄만 조용히 비면 된다 (퀴즈는 정상 동작해야 함)
-// - 최소 표본 임계값 미만이면 숨김 — 기준값은 §9 미정 항목
-// - 조건은 count === null 로 명시 비교할 것.
-//   {count && ...} 로 쓰면 count 가 0 일 때 화면에 "0" 이 그려진다.
+"use client";
+
+import { useEffect, useState } from "react";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
 export default function ParticipantCount() {
-  return null;
+  const [count, setCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const res = await fetch(
+          `${API_BASE_URL}/api/participants/count?categorySlug=football`,
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.count !== "number") return;
+        setCount(data.count);
+      } catch {
+        // 조회 실패 - 이 줄만 비운다 (ARCHITECTURE §4.3)
+      }
+    }
+    load();
+  }, []);
+
+  if (count === null) return null;
+  return (
+    <p className="text-center font-semibold text-[#2c2735]">
+      {count.toLocaleString("ko-KR")}명의 뉴비가 팀을 찾았어요
+    </p>
+  );
 }

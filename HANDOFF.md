@@ -743,16 +743,20 @@
 - `GET /results` 실패는 던진다 → **백엔드 F7 + 공개 호스팅이 S8 배포의 선행 조건** — §6. 백엔드 없이 먼저 만들려면 S8 을 "프론트 데이터만 → DB 섹션" 두 단계로 쪼갠다
 - 출시 전 실기기 매트릭스(iOS Safari 일반/개인정보 보호 · 카톡 인앱 iOS/Android · Instagram 인앱 · Firefox 엄격 · Chrome Android) — §4.7·§9 #6
 
-### ⬜ F6 연동 — 프론트가 할 일 (백엔드 준비 후)
+### 🟡 F6 연동 — 프론트가 할 일 (참여자 수 ✅ · 참여 기록 전송 ⬜)
 
 > 2026-10-06 백엔드 세션에서 남김. 백엔드 진행 상황은 `newbeez-back` 의 `HANDOFF.md`.
 > **2026-12-07 백엔드 확인** — 운영 주소에서 CORS 까지 통과한다(운영 출처 GET 200 · POST 사전 요청 200). **남은 것은 프론트의 호출 코드뿐**이고 S8 때 함께 만든다.
 
 - **참여 기록 전송** — 퀴즈 완료 시 1회 `POST /participants` (ARCHITECTURE §4.4). **답코드도 함께 보낸다** — 2026-10-06 결정, 이유는 §5.2. 완료 시점에 `encodeAnswerCode` 결과가 이미 있으므로 실어 보내기만 하면 된다
-- **참여자 수 표시** — `_components/ParticipantCount.tsx` 채우기 (§4.3)
+- ✅ **참여자 수 표시** (2026-12-15 · 사용자 타이핑 · 브랜치 `feat/participant-api`) — `_components/ParticipantCount.tsx` · 구현·결정은 ARCHITECTURE §4.3
+  - 결정 넷(사용자): **CSR 유지**(ISR 을 검토했으나 방문이 드문 초기에 숫자가 가장 늦어 그대로 둠) · 문구 **`N명의 뉴비가 팀을 찾았어요`** · **0명도 그대로** · **줄의 자리를 미리 잡지 않음**(실패하면 줄도 자리도 없음 — 성공 때 공유 버튼이 한 줄만큼 내려가는 것은 받아들임)
+  - 실측(로컬 · 프론트 3000 · 백엔드 8080): 정상 `{count:0}` → 문구 표시 · 백엔드를 끄면 줄이 사라지고 콘솔에 `Uncaught (in promise)` 없음(브라우저가 남기는 `net::ERR_CONNECTION_REFUSED` 한 줄은 남는다 — 코드로 못 없앤다) · 다시 켜면 복귀 · 서버가 보낸 첫 HTML 에는 문구 없음 · `pnpm lint`·`pnpm build` 통과(`/football/quiz` 는 `○ Static` 그대로) · 운영 API 도 운영 출처로 200 · `{"count":0}`(curl)
+  - ⬜ **Vercel 환경변수 `NEXT_PUBLIC_API_BASE_URL=https://api.newbeez.kr` 확인** — 없으면 운영에서 이 줄이 조용히 빈다(주소가 `undefined/api/…` 가 돼 404). 이 PC 에는 `vercel` CLI 가 없어 Claude 가 확인하지 못했다. PR 미리보기(`*.vercel.app`)는 허용 출처가 아니라 CORS 에 막혀 줄이 안 보이는 것이 정상
+  - ⚠️ 이 PC 에서 로컬로 볼 때 **3000 번을 다른 프로젝트(ICC 프론트)가 쓰고 있으면** newbeez 가 3001 로 떠서 백엔드 CORS(`http://localhost:3000` 만 허용)에 막힌다 — 3000 을 비우고 켜거나 `C:\newbeez-back\.env` 의 허용 출처에 3001 을 더한다
 - ✅ `POST /participants` 요청·응답 형태 **확정 (2026-10-27)** → ARCHITECTURE §6. 호출부는 **백엔드 F6-3 이 끝나고 F6-5(CORS)까지 된 뒤** 만든다 — 그 전엔 브라우저에서 부를 수 없다
   - 본문 `{ categorySlug: "football", resultSlug, answerCode }` · 응답 201 본문 없음(읽지 않음)
-  - ✅ 참여자 수 `GET /participants/count?categorySlug=football` → `{ count }` **확정 (2026-10-29)** → ARCHITECTURE §6. **임계값 없음** — 숫자를 그대로 보여 준다(2026-10-27 "서버가 숨긴다"를 뒤집음 · §4.3) → `ParticipantCount.tsx` 는 조회에 실패했을 때만 그리지 않는다. 파일 안 주석("임계값 미만이면 숨김" · 주소 `/api/v1/participants/count`)은 연동 때 이 방침과 새 주소로 고친다. `count` 가 0 일 때의 문구는 연동 때 정한다
+  - ✅ 참여자 수 `GET /participants/count?categorySlug=football` → `{ count }` **확정 (2026-10-29)** → ARCHITECTURE §6. **임계값 없음** — 숫자를 그대로 보여 준다(2026-10-27 "서버가 숨긴다"를 뒤집음 · §4.3) → `ParticipantCount.tsx` 는 조회에 실패했을 때만 그리지 않는다. **구현 끝(위 ✅)** — 옛 주석은 지웠고 0명도 같은 문구로 보여 준다
   - ❓ S7 의 `router.replace` 는 페이지를 새로 불러오지 않는 클라이언트 이동이라 진행 중인 `fetch` 가 끊기지 않을 것으로 본다(미확인) — **연동 때 Network 탭으로 확인**. 끊기면 `fetch(…, { keepalive: true })`
 
 ---

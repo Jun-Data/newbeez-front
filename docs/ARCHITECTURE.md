@@ -211,7 +211,7 @@ CSR 영역   참여자 수                  ← 마운트 후 fetch
 
 **위치는 `/football/quiz` 인트로.** "이미 N명이 참여했어요"는 **시작 버튼 옆**에 있어야 전환에 기여한다.
 
-**구현됨 (2026-12-15 · `_components/ParticipantCount.tsx`).** 클라이언트 컴포넌트가 마운트 뒤 `useEffect` 에서 `GET /participants/count?categorySlug=football` 을 한 번 부르고, 받은 숫자를 `useState` 에 넣어 그린다. 처음 값은 `null`(아직 모름)이고 **`count === null` 로 비교한다** — `!count` 로 쓰면 0명일 때 줄이 사라진다. 주소는 `NEXT_PUBLIC_API_BASE_URL`(로컬 `.env.local` · 운영 Vercel 환경변수).
+**구현됨 (2026-12-15 · `_components/ParticipantCount.tsx`).** 클라이언트 컴포넌트가 마운트 뒤 `useEffect` 에서 `GET /participants/count?categorySlug=football` 을 한 번 부르고, 받은 숫자를 `useState` 에 넣어 그린다. 처음 값은 `null`(아직 모름)이고 **`count === null` 로 비교한다** — `!count` 로 쓰면 0명일 때 줄이 사라진다. 주소는 `lib/api.ts` 의 `API_BASE_URL` — 값은 `NEXT_PUBLIC_API_BASE_URL`(로컬 `.env.local` · 운영 Vercel 환경변수)이고 참여 기록 전송(§4.4)과 함께 쓴다.
 
 - **문구: `N명의 뉴비가 팀을 찾았어요`** (2026-12-15 사용자 결정). 숫자는 `toLocaleString("ko-KR")` 로 쉼표 표기. **0명도 같은 문구로 그대로** 보여 준다
 - **실패하면 줄도 자리도 없다** — 서버에 닿지 못함(`catch`) · 200번대가 아님(`res.ok`) · `count` 가 숫자가 아님(`typeof`) 셋 다 `setCount` 를 부르지 않고 끝난다. 사용자에게 알리지 않는다
@@ -224,12 +224,20 @@ CSR 영역   참여자 수                  ← 마운트 후 fetch
 
 읽기는 캐시로 막지만 **쓰기는 캐시가 못 막는다.** 결과 화면 진입마다 POST하면 트래픽이 그대로 DB에 도달하고, 새로고침·뒤로가기마다 중복 기록된다.
 
-- **퀴즈 완료 시점에 1회만** 전송
-- `sessionStorage` 로 중복 차단
-- **fire-and-forget** — 응답을 기다리지 않는다. 실패해도 결과 화면에 영향 없음
+- **퀴즈를 끝낼 때마다 한 번** 전송 — 결과 화면이 아니라 **진행 화면의 완료 시점**에서. 결과 화면은 공유 링크로 들어온 사람도 여는 곳이라, 거기서 보내면 풀지 않은 사람까지 기록된다
+- **fire-and-forget** — 응답을 읽지 않는다. 실패해도 화면에 영향 없음
 - **답코드도 함께 보낸다** — 팀(`slug`)만이 아니라 9자리 답코드까지. 분석용이며 화면에는 쓰지 않는다(§5.2). 요청 본문 형태는 **§6**(2026-10-27 확정)
 
-**서버 쪽 남용 방어는 없다 — MVP 는 감수한다** (2026-11-09 사용자 결정). `sessionStorage` 중복 차단과 CORS(§6)는 브라우저 안에서만 동작해서, 스크립트로 직접 보내는 요청은 막지 못한다. 참여자 수가 부풀려질 수 있음을 알고 받아들인다 — 분위기용 숫자라 피해가 작다. **이 테이블로 팀 순위([FUTURE §2](FUTURE.md))를 열기 전에 다시 정한다** — 순위는 같은 요청을 반복해 보내는 것만으로 조작된다. 후보는 저장하지 않는 IP 별 속도 제한(처리방침 §7.6 영향 없음).
+**구현됨 (2026-12-16 · `play/_components/ParticipantRecorder.tsx`).** 아무것도 그리지 않는(`return null`) 클라이언트 컴포넌트다. `QuizPlay` 가 완료 화면 안에 `<ParticipantRecorder resultSlug={winner.slug} answerCode={code} />` 를 놓으면, 화면에 나타난 뒤 `useEffect` 가 `POST /participants` 를 한 번 보낸다. 주소는 `lib/api.ts` 의 `API_BASE_URL`(§4.3 과 같은 값) · `categorySlug` 는 `"football"` 고정.
+
+- **컴포넌트로 뺀 이유** — 보내야 하는 때는 `QuizPlay` 의 완료 분기(`if (index >= QUESTIONS.length)`) 안인데, `useEffect` 는 `if` 안에서 부를 수 없다. 그 분기에서만 그려지는 컴포넌트에 넣으면 "완료했을 때만 실행"이 저절로 된다. 마지막 문항의 클릭 처리에서 보내는 안은 고르지 않았다 — 클릭 처리 안에서는 방금 고른 답이 아직 `choices` 에 없어서(state 는 다음 렌더에 바뀐다) 결과를 거기서 따로 계산해야 한다
+- **실패는 받아서 버린다** — `try`/`catch` 의 `catch` 안은 주석뿐이다. 서버에 닿지 못해도 완료 화면은 그대로이고 콘솔에 `Uncaught (in promise)` 가 남지 않는다. 응답 코드(`res.ok`)도 보지 않고, 다시 보내지도 않는다
+- **끝낼 때마다 기록한다 — 탭당 1회로 제한하지 않는다** (2026-12-15 사용자 결정 · ~~"1회만 전송 · `sessionStorage` 로 중복 차단"~~ 을 뒤집음). 한 폰을 돌려 가며 하면 같은 탭에서 "다시하기"를 누르므로, 제한하면 두 번째 사람부터 빠진다. `sessionStorage` 는 탭을 닫으면 지워져 제한 효과도 약하다. 처음에 막으려던 것은 재도전이 아니라 **결과 화면의 새로고침·뒤로가기**였고, 그것은 보내는 자리를 진행 화면에 둔 것으로 이미 막혔다
+  - 대가 ① 인트로의 `N명`(§4.3)은 엄밀히는 **횟수**다 — 문구는 그대로 둔다
+  - 대가 ② **재도전 기록이 섞인다** — 다른 팀이 나올 때까지 답을 바꿔 다시 푼 기록을 가려낼 칸이 없다. `answer_code` 분포(§5.2)를 볼 때 감안한다. 가려내려면 프론트 표시와 백엔드 칸이 함께 필요하고, 그 전에 쌓인 기록은 섞인 채로 남는다
+- **중복 차단 코드를 두지 않았다 — 운영에는 같은 기록이 두 번 나가는 경로가 없다** (2026-12-15). 개발 모드(`pnpm dev`)에서는 Strict Mode 가 effect 를 두 번 실행해 POST 가 두 번 나가지만 로컬 DB 에만 쌓인다. 2026-12-16 실측(로컬): `pnpm dev` 는 완료 1회에 POST 2번 · **`pnpm build` + `pnpm start` 는 1번**(참여자 수 +1). ⚠️ **보내는 자리가 다시 실행될 수 있는 곳으로 옮겨지면 다시 정한다** — 새로고침·뒤로가기로 다시 나타나는 화면이 그렇다. S8 의 완료 이동은 `router.replace` 라 뒤로가기로 완료 화면이 돌아오지 않는다
+
+**서버 쪽 남용 방어는 없다 — MVP 는 감수한다** (2026-11-09 사용자 결정). CORS(§6)는 브라우저 안에서만 동작해서, 스크립트로 직접 보내는 요청은 막지 못한다. 참여자 수가 부풀려질 수 있음을 알고 받아들인다 — 분위기용 숫자라 피해가 작다. **이 테이블로 팀 순위([FUTURE §2](FUTURE.md))를 열기 전에 다시 정한다** — 순위는 같은 요청을 반복해 보내는 것만으로 조작된다. 후보는 저장하지 않는 IP 별 속도 제한(처리방침 §7.6 영향 없음).
 
 ### 4.5 진행 화면 구현 (S5·S6에서 확정)
 
@@ -243,7 +251,8 @@ app/football/quiz/play/
     ├── ScaleButtons.tsx        Q2~Q9 선택 원 4개 (카드형 개편 · 2026-12)
     ├── Emblem.tsx              카드 위 엠블럼 — CardChoices · PoleCards 가 함께 쓴다 (2026-12)
     ├── CardChoices.tsx         Q1 카드    (S6-b)
-    └── QuizProgress.tsx        진행바      (S6-b)
+    ├── QuizProgress.tsx        진행바      (S6-b)
+    └── ParticipantRecorder.tsx 완료 화면에서 참여 기록 전송 — 그리는 것 없음 (2026-12-16 · §4.4)
 ```
 
 **라우트와 화면을 나눠야 한다** — `"use client"` 파일에서는 `metadata` 를 내보낼 수 없다. `page.tsx` 가 메타데이터를, 클라이언트 컴포넌트가 화면을 맡는다.
@@ -266,7 +275,7 @@ app/football/quiz/play/
 
 **한 라우트만 쓰면 그 라우트의 `_components/`, 두 곳 이상이면 최상위 `components/`.**
 
-- `PoleCards` · `ParticipantCount` → 라우트 콜로케이션
+- `PoleCards` · `ParticipantCount` · `ParticipantRecorder` → 라우트 콜로케이션. **쓰는 라우트의 폴더에 둔다** — 이름이 비슷해도 `ParticipantCount` 는 인트로(`quiz/_components/`), `ParticipantRecorder` 는 진행(`quiz/play/_components/`)이다
 - `ShareButtons` → 인트로 + 결과 두 곳에서 쓰므로 최상위
 
 밑줄(`_`)은 Next 문법이다 — **private folder** 로 라우팅에서 제외된다. 안 붙이면 `app/` 안의 폴더 이름이 그대로 URL 이 된다. Next 문서는 컴포넌트 배치 자체에는 unopinionated 이므로 위 규칙은 이 프로젝트의 약속이다.
@@ -437,7 +446,7 @@ CREATE TABLE participant_logs (
 | GET | `/results` | **15팀 일괄** (빌드/ISR용) | Next 서버 | 불필요 |
 | GET | `/results/{slug}` | 단건 (필요 시) | Next 서버 | 불필요 |
 | GET | `/participants/count` | 카테고리별 참여자 수 (10초 캐시) | **브라우저** | 필요 |
-| POST | `/participants` | 참여 기록 + 답코드 (완료 시 1회) | **브라우저** | 필요 |
+| POST | `/participants` | 참여 기록 + 답코드 (끝낼 때마다 1회 · §4.4) | **브라우저** | 필요 |
 
 **`GET /results/slugs` 는 만들지 않는다** — `generateStaticParams` 가 `lib/clubs.ts` 를 쓰므로 불필요하고, 빌드-백엔드 결합만 늘어난다.
 

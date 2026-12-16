@@ -36,6 +36,8 @@ const SCENES = [
 ];
 
 export default function QuizPlay() {
+  // index: 문항 위치(0~8 문항 · 9 완료) · locked: 답을 누른 뒤 0.2초 잠금
+  // league: Q1 답 · choices: Q2~Q9 답
   const [index, setIndex] = useState(0);
   const [locked, setLocked] = useState(false);
   const [league, setLeague] = useState<LeagueFilter | null>(null);
@@ -46,6 +48,7 @@ export default function QuizPlay() {
     setChoices({ ...choices, [id]: choice });
   const goBack = () => setIndex(Math.max(index - 1, 0));
   const goNext = () => setIndex(Math.min(index + 1, QUESTIONS.length));
+  // 고른 표시를 보여 주고 연타를 막으려고 0.2초 뒤에 넘긴다
   const goNextSoon = () => {
     setLocked(true);
     setTimeout(() => {
@@ -59,10 +62,11 @@ export default function QuizPlay() {
     setChoices({});
   };
 
-  // ⚠️ 임시 확인용 화면 — S8 에서 결과 페이지로 이동하도록 통째로 교체된다
+  // 완료 (index 9) — ⚠️ 임시 확인용 화면. S8 에서 "찾는 중" 화면 + 결과 페이지 이동으로 바꾼다
   if (index >= QUESTIONS.length) {
     const input = toMatchInput({ league, choices });
 
+    // 답이 덜 찬 경우 — 정상 흐름에서는 오지 않는다(방어)
     if (input === null) {
       return (
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 px-4 py-8">
@@ -112,11 +116,7 @@ export default function QuizPlay() {
     );
   }
 
-  // index 가 문항 수와 같아지면 완료 (6단계에서 결과 패널로 교체)
-  if (index >= QUESTIONS.length) {
-    return <p className="p-8 text-center">완료</p>;
-  }
-
+  // 문항 진행 (index 0~8) — 위 if 에 걸리지 않았을 때만 여기로 내려온다
   const question = QUESTIONS[index];
   const [scene, ask] = question.prompt.split("\n");
   const sceneImage = SCENES[index];

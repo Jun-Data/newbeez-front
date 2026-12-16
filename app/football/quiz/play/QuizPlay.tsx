@@ -22,6 +22,7 @@ import { toMatchInput } from "./_answers";
 import QuizProgress from "./_components/QuizProgress";
 import CardChoices from "./_components/CardChoices";
 import ScaleButtons from "./_components/ScaleButtons";
+import ParticipantRecorder from "./_components/ParticipantRecorder";
 
 const SCENES = [
   q1Scene,
@@ -87,6 +88,7 @@ export default function QuizPlay() {
 
     return (
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 px-4 py-8">
+        <ParticipantRecorder resultSlug={winner.slug} answerCode={code} />
         <h1 className="text-xl font-bold">테스트 완료</h1>
 
         <dl className="flex flex-col gap-1 text-sm">

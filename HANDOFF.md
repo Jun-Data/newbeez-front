@@ -8,8 +8,8 @@
 > - MVP 이후 기능 → [docs/FUTURE.md](docs/FUTURE.md)
 > - 작업 규칙(역할·커밋·브랜치) → [CLAUDE.md](CLAUDE.md)
 
-**마지막 업데이트: 2026-12-16** — ✅ **참여 기록 전송을 만들었다(브랜치 `feat/participant-post` · 사용자 타이핑 · PR 은 사용자가 만든다)** — 퀴즈를 끝내면 브라우저가 `POST /participants` 를 한 번 보낸다 · 구현·결정은 ARCHITECTURE §4.4 · 실측은 아래 "F6 연동". ⚠️ **이 PR 이 병합·배포되면 운영 사이트에서 실제 기록이 쌓이기 시작한다** — 그 뒤로는 우리가 시험 삼아 푼 것도 참여자 수에 들어가므로 출시 전에 지운다(아래 "F6 연동"). ✅ **참여자 수는 운영에서도 보인다** — Vercel 환경변수 `NEXT_PUBLIC_API_BASE_URL` 은 2026-12-15 에 들어갔다(그날 운영 화면 확인 · 2026-12-16 배포본 JS 에서 `https://api.newbeez.kr` 확인 · 운영 참여자 수 `{"count":0}`). **다음 = ① 병합·배포 뒤 운영에서 전송 확인(사용자 · 아래 "F6 연동") ② S8 결과 화면** — 첫 조각은 임시 완료 화면을 "찾는 중" 화면 + 결과 페이지 이동으로 바꾸는 것(아래 "S8 result"). 그 전 작업: 🎉 **장면 그림 9장 + 맑은 하늘 배경이 PR #17 로 병합·배포됐다**(2026-12-14 · 사양은 ARCHITECTURE §8.3 · 과정·프롬프트·통일성 검토는 아래 "진행 화면" 절). ⬜ 그 뒷정리: 배포본에서 9문항 그림 실측 · **카카오 스크랩 캐시 지우기**(사용자 — 지워야 카톡에 새 공유 이미지·제목이 보인다) · 노트북에 남은 로컬 브랜치(`feat/quiz-bright-bg` · `docs/scene-situation-only`) 삭제
-작업 중인 브랜치 = **`feat/participant-post`**(데스크톱에서 작업 · 코드와 이 문서를 함께 push). **HANDOFF 는 기능과 같은 PR 에 함께 올린다**(2026-12-15 사용자 지정 · `.claude/commands/work.md`) — 병합 뒤 따로 올리는 것은 배포본에서 조치할 문제를 찾았을 때만. **PC 둘로 나눠 작업 중**(2026-12-11~) — 시작 전에 두 레포 `git fetch --prune`. 참여 기록 전송은 2026-12-15 에 노트북으로 넘기려다 2026-12-16 에 데스크톱에서 끝냈다 — 노트북에서 같은 작업을 시작하지 않는다
+**마지막 업데이트: 2026-12-17** — 🟡 **S8 결과 화면을 설계하는 중이다 — 코드는 아직 없다.** 정한 것 · 조사한 것 · 남은 결정은 [docs/s8-design-notes.md](docs/s8-design-notes.md) 에 있다(임시 문서 — S8 첫 PR 에서 ARCHITECTURE 등으로 옮기고 지운다). 화면과 데이터의 자리까지 확정했다. **다음 = 설계 확인을 DB(노트 4.1)부터 이어간다 → 끝나면 `/work` 로 S8 1단계(첫 PR = 결과 페이지 뼈대).** ⚠️ 아래 "S8 result" 절 · ARCHITECTURE · FUTURE · CLAUDE.md 는 아직 옛 설계다 — 어긋나면 설계 노트가 최신이다. 계획 전에 사용자가 확인할 것: 카카오로 받은 링크에 `#a=` 가 남는지(노트 0절). ✅ **참여 기록 전송은 운영에서 돈다**(2026-12-16 · 운영 확인은 아래 "F6 연동") — 퀴즈를 끝내면 브라우저가 `POST /participants` 를 한 번 보낸다 · 구현·결정은 ARCHITECTURE §4.4 · 실측은 아래 "F6 연동". ⚠️ **운영에 실제 기록이 쌓이고 있다** — 우리가 시험 삼아 푼 것도 참여자 수에 들어가므로 출시 전에 지운다(아래 "F6 연동"). ✅ **참여자 수는 운영에서도 보인다** — Vercel 환경변수 `NEXT_PUBLIC_API_BASE_URL` 은 2026-12-15 에 들어갔다(그날 운영 화면 확인 · 2026-12-16 배포본 JS 에서 `https://api.newbeez.kr` 확인). 그 전 작업: 🎉 **장면 그림 9장 + 맑은 하늘 배경이 PR #17 로 병합·배포됐다**(2026-12-14 · 사양은 ARCHITECTURE §8.3 · 과정·프롬프트·통일성 검토는 아래 "진행 화면" 절). ⬜ 그 뒷정리: 배포본에서 9문항 그림 실측 · **카카오 스크랩 캐시 지우기**(사용자 — 지워야 카톡에 새 공유 이미지·제목이 보인다) · 노트북에 남은 로컬 브랜치(`feat/quiz-bright-bg` · `docs/scene-situation-only`) 삭제
+작업 중인 브랜치 = **`feat/result-skeleton`**(2026-12-17 데스크톱에서 만들어 push — 지금은 설계 노트와 이 문서뿐이고 코드는 없다 · S8 설계와 1단계를 이 브랜치에서 잇는다). **HANDOFF 는 기능과 같은 PR 에 함께 올린다**(2026-12-15 사용자 지정 · `.claude/commands/work.md`) — 병합 뒤 따로 올리는 것은 배포본에서 조치할 문제를 찾았을 때만. **PC 둘로 나눠 작업 중**(2026-12-11~) — 시작 전에 두 레포 `git fetch --prune`. S8 설계는 데스크톱에서 시작했고 노트북에서 잇는다(2026-12-17) — 백엔드의 문서 브랜치 `feat/team-results` 는 아직 데스크톱 로컬에만 있다(push 전)
 **🌐 배포: https://www.newbeez.kr** (Vercel · `main` 푸시 → 자동 배포) — Vercel 프로젝트는 **`newbeez-front` 하나**. 같은 레포를 보던 옛 프로젝트 `newbeez`(`newbeez.vercel.app`)는 2026-12-10 삭제 — 그 전까지 push 마다 배포가 두 번 돌았다. 환경 변수(`NEXT_PUBLIC_KAKAO_JS_KEY` · `NEXT_PUBLIC_API_BASE_URL`)는 `newbeez-front` 에 넣는다 — 둘 다 들어가 있다
 
 ---
@@ -33,9 +33,9 @@
 | **S7** | quiz-flow — 화면 정리 + 문항 문구 | ✅ PR #9 · #11 (2026-11-22) |
 | **S7.5** | quiz-cards — **진행 화면 카드형 개편** (`feat/scale-pill-buttons`) | ✅ PR #13 (2026-12-10) |
 | **S7.6** | quiz-scene — 장면 그림 9장 (배경의 둘째 겹 · `feat/quiz-scene`) | ✅ **9장** — Q1 PR #15 (2026-12-10) · Q1 교체 + Q2~Q9 + 맑은 하늘 배경 PR #17 (2026-12-14) · 사양은 §8.3 |
-| S8 | result — 결과 화면 + 4축 다이아몬드 | ⬜ **다음 작업** |
+| S8 | result — 결과 화면 + 4축 다이아몬드 | 🟡 **설계 중** (`feat/result-skeleton` · [설계 노트](docs/s8-design-notes.md)) · 코드 ⬜ |
 | S9·S10 | share — 카카오 SDK · 동적 OG 이미지 | ⬜ |
-| F6 | 백엔드 — 참여 기록·참여자 수 API ✅ · D1 첫 배포 ✅ (`api.newbeez.kr` · 백엔드 PR #10) · F7(`team_results`) ⬜ — **프론트 연동: 참여자 수 ✅ PR #18 (2026-12-15 · 운영 반영 확인) · 참여 기록 전송 ✅ `feat/participant-post` (2026-12-16)** | 🟡 상세는 백엔드 `HANDOFF.md` · 프론트 몫은 아래 "F6 연동" |
+| F6 | 백엔드 — 참여 기록·참여자 수 API ✅ · D1 첫 배포 ✅ (`api.newbeez.kr` · 백엔드 PR #10) · F7(팀 정보 테이블 — `team_results` 대신 `items` 로 확정 2026-12-17 · 설계 노트 4.1) ⬜ — **프론트 연동: 참여자 수 ✅ PR #18 (2026-12-15 · 운영 반영 확인) · 참여 기록 전송 ✅ PR #20 (2026-12-16 · 운영 확인)** | 🟡 상세는 백엔드 `HANDOFF.md` · 프론트 몫은 아래 "F6 연동" |
 
 이후: 익명 댓글 → `/football` 허브 오픈 → 카카오 로그인 + UGC
 
@@ -728,7 +728,9 @@
 - 카카오 **커스텀 템플릿**(버튼 이름 지정)은 전환율을 올릴 수 있지만, 지금의 `sendScrap`(OG 한 곳만 관리)과 상충한다. S9 에서 판단
 - 답코드가 해시(`#a=`)로 바뀌었다 — `requestUrl` 과 받은 쪽 카톡 링크에서 **해시가 유지되는지 실기기 확인**. OG 이미지 구성(이름 + 컬러 + `newbeez.kr` 크게 · 엠블럼 ✗)은 ARCHITECTURE §8
 
-### ⬜ S8 result
+### 🟡 S8 result — 설계 중 · 코드 ⬜
+
+> **최신은 [docs/s8-design-notes.md](docs/s8-design-notes.md) 다(2026-12-17).** 이 절은 S8 첫 PR 에서 다시 쓴다. 이미 낡은 줄: 추천 순서와 "진행 화면 쪽 정리가 먼저다"(첫 PR 은 결과 페이지 뼈대 — 사용자 확정) · "15개 색상값"(팀마다 세 값) · "나도 해보기 · 다시하기"(버튼 하나) · `GET /results`(테이블이 `items` 로 바뀌었다).
 
 ⚠️ **파싱 검증 필수** — `decodeAnswerCode` 가 `null` 이면 `matchTeam` 을 아예 부르지 않는다. 안 막으면 조작 URL 로 페이지가 죽는다 (ARCHITECTURE §3.2).
 
@@ -746,16 +748,16 @@
 - `GET /results` 실패는 던진다 → **백엔드 F7 + 공개 호스팅이 S8 배포의 선행 조건** — §6. 백엔드 없이 먼저 만들려면 S8 을 "프론트 데이터만 → DB 섹션" 두 단계로 쪼갠다
 - 출시 전 실기기 매트릭스(iOS Safari 일반/개인정보 보호 · 카톡 인앱 iOS/Android · Instagram 인앱 · Firefox 엄격 · Chrome Android) — §4.7·§9 #6
 
-### 🟡 F6 연동 — 프론트가 할 일 (참여자 수 ✅ · 참여 기록 전송 ✅ 코드 · 운영 확인 ⬜)
+### 🟡 F6 연동 — 프론트가 할 일 (참여자 수 ✅ · 참여 기록 전송 ✅ · 운영 확인 ✅ · 출시 전 시험 기록 삭제 ⬜)
 
 > 2026-10-06 백엔드 세션에서 남김. 백엔드 진행 상황은 `newbeez-back` 의 `HANDOFF.md`.
 > **2026-12-07 백엔드 확인** — 운영 주소에서 CORS 까지 통과한다(운영 출처 GET 200 · POST 사전 요청 200).
 
-- ✅ **참여 기록 전송** (2026-12-16 · 사용자 타이핑 · 브랜치 `feat/participant-post`) — `play/_components/ParticipantRecorder.tsx` · 주소 상수는 `lib/api.ts` 로 옮겨 `ParticipantCount` 와 함께 쓴다 · 구현·결정은 ARCHITECTURE §4.4
+- ✅ **참여 기록 전송** (2026-12-16 · 사용자 타이핑 · **PR #20 병합**) — `play/_components/ParticipantRecorder.tsx` · 주소 상수는 `lib/api.ts` 로 옮겨 `ParticipantCount` 와 함께 쓴다 · 구현·결정은 ARCHITECTURE §4.4
   - 결정(사용자 · 2026-12-15): **끝낼 때마다 기록**(탭당 1회로 제한하지 않음 — 한 폰을 돌려 가며 하는 경우가 빠지지 않게) · **`sessionStorage` 중복 차단 없음**(운영에는 같은 기록이 두 번 나가는 경로가 없다) · 인트로 문구는 그대로
   - 실측(2026-12-16 · 로컬 · 프론트 3000 · 백엔드 8080 · MySQL `localhost:3306/newbeez`): **`pnpm dev`** 는 완료 1회에 Network 탭 `201 fetch` 2줄 + `200 preflight` 2줄(Strict Mode 가 effect 를 두 번 실행 — 개발 모드에서만) · **`pnpm build` + `pnpm start` 는 `201` 1줄 + `preflight` 1줄** · 로컬 참여자 수 0 → 2 → 3 · 백엔드를 끄면 완료 화면은 그대로이고 콘솔에 `Uncaught (in promise)` 없음(`net::ERR_CONNECTION_REFUSED` 는 브라우저가 남기는 줄이라 남는다) · `pnpm lint`·`pnpm build` 통과(라우트 전부 `○ Static`)
   - 🚫 **운영 API 로는 시험 POST 를 보내지 않았다** — 운영 참여자 수는 2026-12-16 기준 `{"count":0}`. 운영의 첫 기록은 이 PR 이 배포된 뒤에 생긴다
-  - ⬜ **병합·배포 뒤 확인(사용자)** — `www.newbeez.kr` 에서 퀴즈를 한 번 끝내고 Network 탭에 `participants` 가 `201` 로 한 줄 뜨는지 · 인트로로 돌아가 숫자가 1 올랐는지(서버가 10초 캐시해서 바로는 안 오를 수 있다). PR 미리보기(`*.vercel.app`)에서는 기록되지 않는 것이 정상이다 — 허용 출처가 아니다
+  - ✅ **병합·배포 뒤 확인(2026-12-16 · 사용자)** — `www.newbeez.kr` 에서 퀴즈를 한 번 끝낸 뒤 운영 참여자 수가 `{"count":0}` → `{"count":1}` · 12초 뒤에도 1(중복 전송 없음) · 저장된 행은 사용자가 서버에서 직접 확인(백엔드 `HANDOFF.md` 의 기록을 2026-12-17 에 옮겨 적음 · 그날 운영 `GET count` 도 1). PR 미리보기(`*.vercel.app`)에서는 기록되지 않는 것이 정상이다 — 허용 출처가 아니다
   - ⬜ **출시 전에 운영 DB 의 시험 기록을 지운다** — 위 확인을 포함해 공개 전에 우리가 푼 것이 전부 참여자 수에 들어간다(`participant_logs`). 지우는 방법은 백엔드 쪽에서 정한다
   - 배포본에 주소가 들어갔는지 보는 법 — JS 조각들에서 `api.newbeez.kr` 을 찾는다. **이 PR 뒤로는 주소가 `fetch` 줄 안에 붙어 있지 않다** — `lib/api.ts` 가 모듈의 값(`"API_BASE_URL",0,"https://…"`)으로 따로 들어가고 `fetch` 줄은 `${….API_BASE_URL}/api/participants` 로 남는다. `fetch` 줄만 보고 "값이 안 들어갔다"고 판단하지 않는다
 - ✅ **참여자 수 표시** (2026-12-15 · 사용자 타이핑 · **PR #18 병합**) — `_components/ParticipantCount.tsx` · 구현·결정은 ARCHITECTURE §4.3

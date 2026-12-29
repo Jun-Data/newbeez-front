@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // 브라우저 자동화 도구의 실측·시안 스크립트 (git 도 무시한다 — .gitignore)
     ".playwright-mcp/**",
+    // 참고 자료 폴더 (git 도 무시한다 — .gitignore)
+    "reference/**",
   ]),
 ]);
 

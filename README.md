@@ -59,6 +59,7 @@ docs/                     설계 문서
 | [docs/LEGAL.md](docs/LEGAL.md) | 이미지·임베드·수익화의 법적 근거와 검토 기록 |
 | [docs/club-people-2026-08.md](docs/club-people-2026-08.md) | 15팀 감독·스타·레전드 큐레이션 (검증 이력 포함) |
 | [docs/art-prompts.md](docs/art-prompts.md) | 그림을 만드는 법 — 생성 도구의 버릇·받은 그림을 판정하는 법·프롬프트 틀 |
+| [docs/s8-design-notes.md](docs/s8-design-notes.md) | 결과 화면(S8) 설계 노트 — 임시 문서 · 결과 화면이 끝나면 지운다 |
 | [HANDOFF.md](HANDOFF.md) | 진행 상황과 다음 할 일 |
 | [CLAUDE.md](CLAUDE.md) | 작업 규칙 |
 

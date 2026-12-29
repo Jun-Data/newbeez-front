@@ -5,7 +5,7 @@
 > - **다른 문서와 어긋나면 이 파일이 최신이다.** 프론트 `docs/ARCHITECTURE.md` · `HANDOFF.md` · `docs/FUTURE.md` · `CLAUDE.md` 와 백엔드 `CLAUDE.md` · `HANDOFF.md` 는 아직 옛 설계(테이블 `team_results` · 라이벌은 `rivalSlug` · 팀 이름은 프론트 · 버튼 둘)를 적고 있다.
 > - **"확정"이라고 적은 것만 사용자가 확정한 것이다.** "추천"은 Claude 의 제안이고 승인받지 않았다 — 질문으로 확정한 뒤에만 문서와 코드로 옮긴다.
 > - 확정된 것은 사용자가 새로 묻지 않는 한 다시 꺼내지 않는다.
-> - 행 번호는 2026-12-17 의 `main`(커밋 `e271674`) 기준이다. 이 브랜치에서는 2026-12-28 · 12-29 에 ARCHITECTURE 와 FUTURE 에 줄을 더해 행 번호가 밀렸다 — **절 번호와 인용한 글로 찾는다**(그때의 행은 `git show e271674:docs/ARCHITECTURE.md` 로 본다).
+> - 행 번호는 2026-12-17 의 `main`(커밋 `e271674`) 기준이다. 그 뒤 2026-12-28 · 12-29 에 ARCHITECTURE 와 FUTURE 에 줄을 더해 행 번호가 밀렸다 — **절 번호와 인용한 글로 찾는다**(그때의 행은 `git show e271674:docs/ARCHITECTURE.md` 로 본다).
 > - **2026-12-18 에 결과 화면을 다시 그렸다 → 12절.** 2절(화면)과 어긋나는 곳은 12절이 최신이다.
 > - **2026-12-21 에 "카드 하나"와 "옷의 줄무늬"를 확정했다 → 12.7.** 12.1 · 12.4 · 12.6 과 어긋나는 곳은 12.7 이 최신이다.
 > - **2026-12-29 에 궁합 점수(꺾은선)를 넣기로 정했다 → 12.7 끝의 "궁합 점수".** 같은 날 정한 다른 것(문항 넷의 좌우 자리 · 15팀 자료의 초안 · 이 파일을 지우는 때)은 `HANDOFF.md` 의 "2026-12-29 에 정한 것"에 있다.
@@ -36,7 +36,7 @@
 
 **시작 전에**
 
-- 두 레포 `git fetch --prune` → 프론트는 `git switch feat/result-skeleton`. 이 브랜치에는 문서(이 노트 · HANDOFF · `docs/art-prompts.md` · 낡은 문장을 고친 ARCHITECTURE · FUTURE · 한두 줄씩 고친 `CLAUDE.md` · `README.md` · `.claude/commands` 둘)와 스크립트 하나(`scripts/team-art-cutout.mjs`)만 있다 — 앱 코드는 없다.
+- 두 레포 `git fetch --prune` → 프론트는 `main` 을 받는다(`git switch main` → `git pull`). 문서 브랜치 `feat/result-skeleton` 은 2026-12-29 에 먼저 `main` 에 합치기로 했다(사용자 결정 — 이 문서를 `main` 에서 읽고 있다면 합쳐진 것이고, `main` 에 이 파일이 없으면 아직이니 그 브랜치로 바꾼다). 그 브랜치에 있던 것은 문서(이 노트 · HANDOFF · `docs/art-prompts.md` · 낡은 문장을 고친 ARCHITECTURE · FUTURE · `LEGAL.md` · 한두 줄씩 고친 `CLAUDE.md` · `README.md` · `.claude/commands` 둘) · 스크립트 하나(`scripts/team-art-cutout.mjs`) · ESLint 설정 한 줄뿐이다 — 앱 코드는 없다. 결과 화면 코드는 `main` 에서 새 브랜치로 시작한다.
 - **사용자에게 먼저 확인할 것 하나** — 답에 따라 화면 설계가 바뀐다.
   - 카카오로 받은 링크에 `#a=` 가 남는가(iOS · Android): 배포된 인트로 주소(`https://www.newbeez.kr/football/quiz`) 끝에 `#a=123456789` 를 붙여 열고, 카카오 버튼으로 자신에게 보낸 뒤, 받은 링크를 눌러 주소에 해시가 남았는지 본다. **남지 않으면** 카카오로 온 사람 전부가 답코드 없는 화면(2.3)을 보게 되므로 화면 설계를 다시 본다. 【미확인】
 - 참여 기록 전송의 운영 확인은 **끝났다** — 2026-12-16 에 사용자가 운영에서 퀴즈를 한 번 끝냈고 참여자 수가 0 → 1 이 됐다(12초 뒤에도 1 = 중복 전송 없음 · 저장된 행은 사용자가 서버에서 직접 확인 — 백엔드 `HANDOFF.md` 의 기록). 2026-12-17 에 운영 `GET /participants/count` 를 다시 읽어도 1 이다. 프론트 `HANDOFF.md` "F6 연동"도 ✅ 로 맞췄다. 남은 것: 출시 전 시험 기록 삭제.

@@ -260,7 +260,7 @@
 
 ### 4.2 Next.js 가 실제로 하는 일 (6부)
 
-**사실** (Next 16 문서와 소스로 확인)
+**사실** (Next 16 문서와 소스로 확인 — 16.2.6 때 확인했고, 2026-12-30 에 16.5.3 으로 올린 뒤 그 문서와 다시 대조했다 → 이 절 끝의 "16.5.3 대조")
 
 - 결과 페이지 15장은 빌드 때 미리 만든다. 방문자의 요청은 DB 까지 가지 않는다.
 - 재생성은 예약 작업이 아니다 — 만든 지 24시간이 지난 페이지에 방문이 있을 때 그 한 장만 뒤에서 다시 만들고, 그 방문자는 옛 페이지를 받는다. 빌드 중 오류는 빌드 실패(이전 배포 유지), 재생성 중 오류는 마지막 성공본 유지. 문서의 "ISR 재생성 때 팀당 1회 = 하루 15회"(§4.7 329행) · "최대 하루"(§7.1 537행)를 고친다(§7.1 525행은 이미 "다음 방문자까지"라고 적었다).
@@ -279,6 +279,26 @@
 - 결과 화면 안에서 `#` 이동(앵커 링크)을 쓰지 않는다 — 주소의 `#a=` 가 바뀐 채 공유된다.
 - 결과 페이지의 `generateMetadata` — 탭 제목 · OG 제목과 설명(카카오 카드가 가져다 쓴다) · 검색 노출 여부. 뼈대만 있는 동안 색인을 막을지(`robots: { index: false }` — 넣으면 출시 때 빼는 일을 HANDOFF 에 적는다)는 질문으로 정한다.
 - (하지 않는다) 본인 · 방문자 구분용 `sessionStorage` — 두 사람이 같은 페이지를 보기로 해서 필요가 없어졌다.
+
+**16.5.3 대조** (2026-12-30 · Next 를 16.2.6 → 16.5.3 으로 올린 뒤 · 문서만 읽었다 — 실행해 본 것이 아니다)
+
+위 "사실"과 "추천"의 Next 문장은 16.5.3 문서에서도 그대로다. 문서 폴더의 이름에서 숫자가 빠졌다 — 아래 경로는 모두 `node_modules/next/dist/docs/` 아래다.
+
+| 이 절의 문장 | 16.5.3 문서 | 결과 |
+|---|---|---|
+| `dynamicParams = false` — 없으면 목록에 없는 slug 를 요청 때 그리려 든다 | `app/api-reference/file-conventions/route-segment-config/dynamicParams.md` | 같다(기본값 `true` = 요청 때 만든다 · `false` = 404) |
+| `revalidate = 86400` — 계산식 말고 숫자 | `app/guides/caching-without-cache-components.md`("Route segment config `revalidate`") | 같다(`600` ✓ · `60 * 10` ✗). 문서의 자리가 옮겨졌다 — 아래 |
+| 재생성 — 옛 페이지를 주고 뒤에서 다시 만든다 · 실패하면 마지막 성공본 | `app/guides/incremental-static-regeneration.md` | 같다 |
+| `signal` 을 넘기면 `fetch` 의 자동 중복 제거가 꺼진다 | `app/api-reference/functions/fetch.md`("Memoization") | 같다 |
+| `router.replace(…, { scroll: false })` | `app/api-reference/functions/use-router.md` | 같다 |
+| `ImageResponse` 는 ttf · otf · woff 만(6절 · S9) | `app/api-reference/functions/image-response.md` | 같다. `HANDOFF.md` "S9·S10 share"의 실행 결과(글꼴 · 그림 형식 · Google Fonts)는 16.2.6 에서 잰 것이고 16.5.3 에서는 다시 재지 않았다 |
+
+**새로 안 것 하나 — 이 절의 방식은 문서가 "이전 모델"이라고 부르는 쪽이다.** 16.5.3 문서는 캐시를 Cache Components(`next.config.ts` 의 `cacheComponents: true` — `use cache` · `cacheLife`)로 먼저 설명하고, `revalidate` · `dynamic` · `fetchCache` 는 route segment config 목록에서 빼 "Caching and Revalidating (Previous Model)" 안내서로 옮겼다.
+
+- 지금: 이 프로젝트는 `cacheComponents` 를 켜지 않았고, 켜지 않은 프로젝트에서는 위 방식이 그대로 돈다(문서 기준).
+- 켜면: `dynamicParams` · `revalidate` 를 쓸 수 없다. 바꾸는 법은 `app/guides/migrating-to-cache-components.md` — `revalidate = 86400` 은 `'use cache'` + `cacheLife('days')` 로(기본 프로필 `'days'` = 다시 만들기 1일 · 만료 1주 — 만료가 생기므로 위 "실패하면 마지막 성공본"이 그대로인지는 그때 다시 본다), `dynamicParams = false` 는 지우고 목록에 없는 slug 는 페이지에서 `notFound()` 를 부른다.
+- 나중: "Both features will be enabled everywhere in the next major release, and the options will be removed"(`app/api-reference/config/next-config-js/cacheComponents.md` — Cache Components 와 Partial Prefetching 이야기다) → **다음 메이저 판(17)으로 올릴 때는 위 두 줄을 바꿔야 한다.**
+- 정할 것(6부를 확정할 때 함께 · 미정): S8 을 이전 모델로 만들고 17 로 올릴 때 바꿀지 / 지금 `cacheComponents` 를 켜고 새 방식으로 만들지. Claude 의 추천은 앞쪽이다 — 나중에 바꿀 것이 결과 페이지 한 파일의 두 줄이고, 지금 켜면 설정이 앱 전체에 걸려(이미 있는 화면 넷도 새 방식의 검사를 받는다) 배울 것이 한꺼번에 늘어난다. 잃는 것: 17 로 올리는 날 일이 조금 늘고, 그때까지 새 방식(`use cache` · 부분 프리렌더)을 써 보지 않는다. 켰을 때 지금 화면에서 실제로 무엇이 걸리는지는 재지 않았다.
 
 ### 4.3 규칙 (7부)
 

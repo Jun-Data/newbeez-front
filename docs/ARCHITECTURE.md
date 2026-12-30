@@ -28,7 +28,7 @@
 
 | | 버전 | |
 |---|---|---|
-| Next.js | **16.2.6** (App Router) | ⚠️ 학습 데이터의 Next 14와 다름. 코드 전 `node_modules/next/dist/docs/` 를 읽을 것 ([AGENTS.md](../AGENTS.md)) |
+| Next.js | **16.5.3** (App Router · 2026-12-30 에 16.2.6 에서 올렸다) | ⚠️ 학습 데이터의 Next 14와 다름. 코드 전 `node_modules/next/dist/docs/` 를 읽을 것 ([AGENTS.md](../AGENTS.md)) — 16.5 부터 그 폴더 이름에 숫자가 없다(`app/api-reference/…` · 옛 `01-app/03-api-reference/…`). Cache Components(`cacheComponents`)는 켜지 않았다 — 켜면 `revalidate` · `dynamicParams` 를 쓸 수 없다(S8 설계 노트 4.2) |
 | React | 19.2.4 | |
 | Tailwind CSS | **v4** | |
 | 상태 관리 | React `useState` | 퀴즈 답·현재 문항. 전역 스토어 없음 — §4.5 (Zustand 는 2026-12-07 제거) |
